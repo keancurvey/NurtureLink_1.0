@@ -230,10 +230,6 @@
     },
     "reply": "Sumulat ng mensahe"
   },
-  "call": {
-    "waiting": "Hinihintay si {{name}} na sumali",
-    "hint": "Manatili sa screen na ito. Magsisimula ang tawag kapag sumali na ang pasyente mo."
-  },
   "referrals": {
     "title": "Mga referral",
     "emptyTitle": "Wala pang referral",

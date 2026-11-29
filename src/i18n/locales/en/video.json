@@ -1,1 +1,139 @@
-{}
+{
+  "title": "Video consultation",
+  "back": "Back to Consult",
+  "subtitle": "With {{name}}, {{date}}, {{time}}",
+  "tile": {
+    "you": "{{name}} (you)",
+    "away": "Not in the call yet",
+    "speaking": "Speaking",
+    "muted": "Muted",
+    "audioOnly": "Audio only",
+    "role": {
+      "patient": "Patient",
+      "provider": "Midwife"
+    }
+  },
+  "network": {
+    "good": "Connection good",
+    "weak": "Connection weak"
+  },
+  "prejoin": {
+    "title": "Ready to join?",
+    "mic": "Microphone",
+    "camera": "Camera",
+    "join": "Join call",
+    "hintVideo": "You will join with sound and video. You can change this during the call.",
+    "hintAudio": "You will join with audio only."
+  },
+  "weak": {
+    "title": "Your connection is weak",
+    "body": "Switching to audio only can keep the call going.",
+    "preBody": "Joining with audio only is recommended.",
+    "switch": "Switch to audio only",
+    "keep": "Keep video"
+  },
+  "waiting": {
+    "title": "Waiting for {{name}} to join",
+    "hintPatient": "Stay on this screen. The call starts when your midwife joins.",
+    "hintMidwife": "Stay on this screen. The call starts when your patient joins."
+  },
+  "controls": {
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "cameraOff": "Camera off",
+    "cameraOn": "Camera on",
+    "record": "Record",
+    "leave": "Leave",
+    "end": "End appointment"
+  },
+  "recording": {
+    "on": "Recording",
+    "onBody": "This call is being recorded. Either of you can stop the recording.",
+    "stop": "Stop recording",
+    "waiting": "Waiting for {{name}} to answer the recording request",
+    "cancel": "Cancel request",
+    "declined": "{{name}} chose not to record this call",
+    "ok": "OK",
+    "hint": "Recording is off. Ask your patient if you want to record.",
+    "needsPatient": "You can ask to record once your patient is in the call.",
+    "inProgress": "Recording is already asked for or on.",
+    "sheetTitle": "Record this call?",
+    "sheetBody": "{{name}} would like to record this call.",
+    "third": "Calls pass through a third-party video service. Nothing is recorded unless you agree.",
+    "control": "You can stop the recording at any time.",
+    "allow": "Allow recording",
+    "notNow": "Not now"
+  },
+  "end": {
+    "title": "End the appointment?",
+    "body": "The call room closes for you and {{name}}. You add your notes next, and the chat stays open for {{hours}} hours.",
+    "confirm": "End appointment",
+    "cancel": "Keep the call going"
+  },
+  "failed": {
+    "title": "The call could not connect",
+    "droppedTitle": "The call was cut off",
+    "bodyPatient": "You can try again, write to your midwife in the chat, or phone your barangay health worker.",
+    "bodyMidwife": "You can try again, write to your patient in the chat, or phone the barangay health worker.",
+    "retry": "Try again",
+    "chatPatient": "Write to your midwife",
+    "chatMidwife": "Write to your patient",
+    "phone": "Call {{name}}"
+  },
+  "left": {
+    "title": "You left the call",
+    "body": "You can rejoin while the call room is open.",
+    "rejoin": "Rejoin call",
+    "back": "Back to Consult"
+  },
+  "early": {
+    "title": "The call room is not open yet",
+    "body": "You can join from {{time}}, {{minutes}} minutes before the call."
+  },
+  "over": {
+    "title": "This call room has closed",
+    "body": "Call rooms close {{minutes}} minutes after the appointment time. You can write in the chat."
+  },
+  "ended": {
+    "title": "The appointment has ended",
+    "bodyPatient": "Your midwife chat stays open for {{hours}} hours, so you can ask follow-up questions.",
+    "bodyMidwife": "Add your notes for {{name}} below. The chat with her stays open for {{hours}} hours."
+  },
+  "closed": {
+    "chat": "Open the chat",
+    "chatMidwife": "Open the chat with {{name}}",
+    "back": "Back to Consult"
+  },
+  "notes": {
+    "label": "Consultation notes",
+    "hint": "Saved to the appointment record. The patient can read them in her Schedule.",
+    "save": "Save notes",
+    "saved": "Notes saved",
+    "savedBody": "The notes are in the appointment record."
+  },
+  "usage": {
+    "title": "Video minutes this month",
+    "of": "{{used}} of {{limit}} minutes used",
+    "percent": "{{percent}}% used.",
+    "note": "Each person in a call counts, so a call of two people counts twice.",
+    "warnTitle": "Video minutes are running low",
+    "warnBody": "{{percent}}% of this month's free video allowance is used."
+  },
+  "error": {
+    "general": "Something went wrong. Try again.",
+    "offline": "You need a connection to do this.",
+    "too_early": "The call room is not open yet.",
+    "closed": "This call room is closed.",
+    "not_allowed": "This account cannot join this call.",
+    "not_found": "This call could not be found.",
+    "token": "The join link ran out. Try again.",
+    "not_in_call": "Join the call first.",
+    "patient_absent": "Your patient is not in the call.",
+    "already": "Recording is already asked for or on.",
+    "nothing_asked": "There is no recording request to answer.",
+    "not_ended": "The appointment has not ended.",
+    "already_saved": "The notes are already saved.",
+    "required": "Write a few words for the record.",
+    "tooLong": "Notes can be up to {{max}} characters."
+  }
+}

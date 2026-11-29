@@ -1,1 +1,139 @@
-{}
+{
+  "title": "Video konsultasyon",
+  "back": "Bumalik sa Konsulta",
+  "subtitle": "Kasama si {{name}}, {{date}}, {{time}}",
+  "tile": {
+    "you": "{{name}} (ikaw)",
+    "away": "Wala pa sa tawag",
+    "speaking": "Nagsasalita",
+    "muted": "Naka-mute",
+    "audioOnly": "Audio lang",
+    "role": {
+      "patient": "Pasyente",
+      "provider": "Midwife"
+    }
+  },
+  "network": {
+    "good": "Maayos ang koneksyon",
+    "weak": "Mahina ang koneksyon"
+  },
+  "prejoin": {
+    "title": "Handa ka na bang sumali?",
+    "mic": "Mikropono",
+    "camera": "Kamera",
+    "join": "Sumali sa tawag",
+    "hintVideo": "Sasali ka na may tunog at video. Puwede mo itong baguhin habang nasa tawag.",
+    "hintAudio": "Sasali ka na audio lang."
+  },
+  "weak": {
+    "title": "Mahina ang koneksyon mo",
+    "body": "Makakatulong ang paglipat sa audio lang para tuloy ang tawag.",
+    "preBody": "Mas mainam na sumali na audio lang.",
+    "switch": "Lumipat sa audio lang",
+    "keep": "Panatilihin ang video"
+  },
+  "waiting": {
+    "title": "Hinihintay si {{name}} na sumali",
+    "hintPatient": "Manatili sa screen na ito. Magsisimula ang tawag kapag sumali ang midwife mo.",
+    "hintMidwife": "Manatili sa screen na ito. Magsisimula ang tawag kapag sumali ang pasyente mo."
+  },
+  "controls": {
+    "mute": "I-mute",
+    "unmute": "I-unmute",
+    "cameraOff": "Patayin ang kamera",
+    "cameraOn": "Buksan ang kamera",
+    "record": "I-record",
+    "leave": "Umalis",
+    "end": "Tapusin ang appointment"
+  },
+  "recording": {
+    "on": "Nire-record",
+    "onBody": "Nire-record ang tawag na ito. Puwedeng ihinto ng alinman sa inyo ang recording.",
+    "stop": "Ihinto ang recording",
+    "waiting": "Hinihintay ang sagot ni {{name}} sa hiling na mag-record",
+    "cancel": "Bawiin ang hiling",
+    "declined": "Ayaw ni {{name}} na i-record ang tawag na ito",
+    "ok": "OK",
+    "hint": "Hindi nagre-record. Magtanong sa pasyente mo kung gusto mong mag-record.",
+    "needsPatient": "Puwede kang humiling na mag-record kapag nasa tawag na ang pasyente mo.",
+    "inProgress": "Hiniling na o nagre-record na.",
+    "sheetTitle": "I-record ang tawag na ito?",
+    "sheetBody": "Gusto ni {{name}} na i-record ang tawag na ito.",
+    "third": "Dumadaan ang mga tawag sa video service ng ibang kumpanya. Walang ire-record kung hindi ka papayag.",
+    "control": "Puwede mong ihinto ang recording anumang oras.",
+    "allow": "Payagan ang recording",
+    "notNow": "Huwag muna"
+  },
+  "end": {
+    "title": "Tapusin ang appointment?",
+    "body": "Magsasara ang call room para sa inyo ni {{name}}. Isusulat mo ang mga tala sunod, at mananatiling bukas ang chat nang {{hours}} oras.",
+    "confirm": "Tapusin ang appointment",
+    "cancel": "Ituloy ang tawag"
+  },
+  "failed": {
+    "title": "Hindi nakakonekta ang tawag",
+    "droppedTitle": "Naputol ang tawag",
+    "bodyPatient": "Puwede kang subukan ulit, sumulat sa midwife mo sa chat, o tawagan ang barangay health worker mo.",
+    "bodyMidwife": "Puwede kang subukan ulit, sumulat sa pasyente mo sa chat, o tawagan ang barangay health worker.",
+    "retry": "Subukan ulit",
+    "chatPatient": "Sumulat sa midwife mo",
+    "chatMidwife": "Sumulat sa pasyente mo",
+    "phone": "Tawagan si {{name}}"
+  },
+  "left": {
+    "title": "Umalis ka sa tawag",
+    "body": "Puwede kang sumali ulit habang bukas ang call room.",
+    "rejoin": "Sumali ulit",
+    "back": "Bumalik sa Konsulta"
+  },
+  "early": {
+    "title": "Hindi pa bukas ang call room",
+    "body": "Puwede kang sumali mula {{time}}, {{minutes}} minuto bago ang tawag."
+  },
+  "over": {
+    "title": "Sarado na ang call room",
+    "body": "Nagsasara ang call room {{minutes}} minuto pagkatapos ng oras ng appointment. Puwede kang sumulat sa chat."
+  },
+  "ended": {
+    "title": "Tapos na ang appointment",
+    "bodyPatient": "Mananatiling bukas ang chat sa midwife mo nang {{hours}} oras, para makapagtanong ka pa.",
+    "bodyMidwife": "Isulat sa ibaba ang mga tala para kay {{name}}. Mananatiling bukas ang chat sa kanya nang {{hours}} oras."
+  },
+  "closed": {
+    "chat": "Buksan ang chat",
+    "chatMidwife": "Buksan ang chat kay {{name}}",
+    "back": "Bumalik sa Konsulta"
+  },
+  "notes": {
+    "label": "Mga tala sa konsultasyon",
+    "hint": "Isasave sa record ng appointment. Mababasa ito ng pasyente sa kanyang Iskedyul.",
+    "save": "I-save ang mga tala",
+    "saved": "Na-save ang mga tala",
+    "savedBody": "Nasa record na ng appointment ang mga tala."
+  },
+  "usage": {
+    "title": "Minuto ng video ngayong buwan",
+    "of": "{{used}} sa {{limit}} minuto ang nagamit",
+    "percent": "{{percent}}% ang nagamit.",
+    "note": "Bilang ang bawat taong nasa tawag, kaya dalawang beses mabibilang ang tawag ng dalawang tao.",
+    "warnTitle": "Paubos na ang minuto ng video",
+    "warnBody": "{{percent}}% ng libreng video allowance ngayong buwan ang nagamit na."
+  },
+  "error": {
+    "general": "May nangyaring mali. Subukan ulit.",
+    "offline": "Kailangan mo ng koneksyon para dito.",
+    "too_early": "Hindi pa bukas ang call room.",
+    "closed": "Sarado na ang call room na ito.",
+    "not_allowed": "Hindi puwedeng sumali ang account na ito sa tawag na ito.",
+    "not_found": "Hindi makita ang tawag na ito.",
+    "token": "Nag-expire na ang link sa pagsali. Subukan ulit.",
+    "not_in_call": "Sumali muna sa tawag.",
+    "patient_absent": "Wala pa sa tawag ang pasyente mo.",
+    "already": "Hiniling na o nagre-record na.",
+    "nothing_asked": "Walang hiling na mag-record na masasagot.",
+    "not_ended": "Hindi pa tapos ang appointment.",
+    "already_saved": "Na-save na ang mga tala.",
+    "required": "Magsulat ng ilang salita para sa record.",
+    "tooLong": "Hanggang {{max}} karakter lang ang mga tala."
+  }
+}

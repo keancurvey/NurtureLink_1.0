@@ -123,12 +123,5 @@
     "type": "Please choose a photo (JPEG, PNG or WebP).",
     "size": "That photo is too large. Please choose a smaller one.",
     "unreadable": "That photo could not be read. Please choose another."
-  },
-  "call": {
-    "title": "Video consultation",
-    "waiting": "Waiting for {{name}} to join",
-    "waitingHint": "Stay on this screen. The call starts when your midwife joins.",
-    "leave": "Leave the call",
-    "notOpen": "This call room is not open."
   }
 }

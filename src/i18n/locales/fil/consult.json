@@ -123,12 +123,5 @@
     "type": "Pumili po ng larawan (JPEG, PNG o WebP).",
     "size": "Masyadong malaki ang larawan. Pumili po ng mas maliit.",
     "unreadable": "Hindi mabasa ang larawang iyon. Pumili po ng iba."
-  },
-  "call": {
-    "title": "Video na konsultasyon",
-    "waiting": "Hinihintay na sumali si {{name}}",
-    "waitingHint": "Manatili sa screen na ito. Magsisimula ang tawag kapag sumali ang midwife ninyo.",
-    "leave": "Umalis sa tawag",
-    "notOpen": "Hindi bukas ang call room na ito."
   }
 }

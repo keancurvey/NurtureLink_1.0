@@ -88,7 +88,11 @@
   "action": {
     "skipSplash": "Skip splash",
     "expireSession": "Expire session",
-    "attachPhoto": "Attach a photo"
+    "attachPhoto": "Attach a photo",
+    "weakConnection": "Weak connection",
+    "callFails": "Call fails",
+    "otherJoins": "Other person joins",
+    "otherLeaves": "Other person leaves"
   },
   "toast": {
     "started": "Started: {{name}}",

@@ -230,10 +230,6 @@
     },
     "reply": "Write a message"
   },
-  "call": {
-    "waiting": "Waiting for {{name}} to join",
-    "hint": "Stay on this screen. The call starts when your patient joins."
-  },
   "referrals": {
     "title": "Referrals",
     "emptyTitle": "No referrals yet",

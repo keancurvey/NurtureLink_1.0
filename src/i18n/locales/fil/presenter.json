@@ -88,7 +88,11 @@
   "action": {
     "skipSplash": "Laktawan ang splash",
     "expireSession": "Tapusin ang session",
-    "attachPhoto": "Magdagdag ng larawan"
+    "attachPhoto": "Magdagdag ng larawan",
+    "weakConnection": "Mahinang koneksyon",
+    "callFails": "Pumalpak ang tawag",
+    "otherJoins": "Sumali ang kausap",
+    "otherLeaves": "Umalis ang kausap"
   },
   "toast": {
     "started": "Sinimulan: {{name}}",

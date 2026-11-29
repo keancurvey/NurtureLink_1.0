@@ -16,7 +16,7 @@ import Home from './features/home/Home.jsx';
 import NotificationCenter from './features/notifications/NotificationCenter.jsx';
 import PushPermission from './features/notifications/PushPermission.jsx';
 import BookingForm from './features/consult/BookingForm.jsx';
-import CallScreen from './features/consult/CallScreen.jsx';
+import CallScreen from './features/video/CallScreen.jsx';
 import ChatScreen from './features/consult/ChatScreen.jsx';
 import Consult from './features/consult/Consult.jsx';
 import BarangayCalendar from './features/calendar/BarangayCalendar.jsx';

@@ -6,6 +6,7 @@
 import { DEVICE_DEFAULTS, THRESHOLDS } from '../config/thresholds.js';
 import { followUpEnd, isConfirmed } from '../lib/consult.js';
 import { MS_HOUR, MS_MINUTE, addDays, manilaDate, manilaTime } from '../lib/dates.js';
+import { endOps } from '../lib/video.js';
 import * as data from './seedData.js';
 
 const SECOND = 1000;
@@ -520,10 +521,7 @@ export const SCENARIOS = [
             .sort((a, b) => b.scheduled_at - a.scheduled_at)[0];
           const thread = midwifeThread(ctx);
           if (!running || !thread) return;
-          ctx.commit([
-            { op: 'update', table: 'appointments', id: running.id, patch: { status: 'attended', ended_at: at } },
-            { op: 'update', table: 'conversations', id: thread.id, patch: { unlocked_until: at + THRESHOLDS.followUpChatHours * MS_HOUR } },
-          ]);
+          ctx.commit(endOps(running, thread, at, THRESHOLDS.followUpChatHours));
           ctx.sendPush([ctx.patientId], 'follow_up_open', { appointment_id: running.id });
           ctx.result.ended = true;
         },
