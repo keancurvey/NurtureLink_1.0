@@ -357,7 +357,7 @@ function flatten(object, prefix = '') {
 test('every fixed text key the Consult screens and the chat components ask for exists in English and Filipino', () => {
   const files = [
     '../src/features/consult/Consult.jsx', '../src/features/consult/ChatScreen.jsx', '../src/features/consult/BookingForm.jsx',
-    '../src/features/consult/CallScreen.jsx', '../src/features/consult/JoinCard.jsx', '../src/features/consult/consultText.js',
+    '../src/features/consult/JoinCard.jsx', '../src/features/consult/consultText.js',
     '../src/components/ui/ChatThread.jsx', '../src/components/ui/Composer.jsx',
   ];
   const have = Object.fromEntries(['en', 'fil'].map((lang) => [lang, new Set(flatten(load(lang, 'consult')).map(([key]) => key))]));
@@ -395,7 +395,7 @@ test('every text chosen by a value exists in both languages: booking statuses an
 
 test('the Consult screens keep to the shared conventions: no demo wording, no hard-coded colours, no browser storage or network', () => {
   const dir = new URL('../src/features/consult/', import.meta.url);
-  const files = ['Consult', 'ChatScreen', 'BookingForm', 'CallScreen', 'JoinCard'].map((n) => new URL(`${n}.jsx`, dir));
+  const files = ['Consult', 'ChatScreen', 'BookingForm', 'JoinCard'].map((n) => new URL(`${n}.jsx`, dir));
   files.push(new URL('../src/components/ui/ChatThread.jsx', import.meta.url), new URL('../src/components/ui/Composer.jsx', import.meta.url), new URL('../src/components/ui/ChatPhoto.jsx', import.meta.url));
   for (const file of files) {
     const source = readFileSync(file, 'utf8');

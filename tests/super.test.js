@@ -536,7 +536,7 @@ const keysOf = (lang, ns) => new Set(flatten(load(lang, ns)).map(([k]) => k));
 
 test('every fixed text the super screens ask for exists in English and Filipino', () => {
   const dirs = ['features/tracker/', 'features/patient/', 'features/admin/', 'features/consult/', 'features/schedule/'];
-  const files = ['OfficeConsult', 'Approvals', 'DecisionSheets', 'ReferralInbox', 'OfficeChat', 'OfficeChatList', 'OfficeSchedule', 'OfficeEventForm', 'Tracker', 'ExportSheet', 'PatientProfile', 'AccountSheets', 'Accounts', 'AccountForm', 'ActivityLogs', 'OfficeProfile', 'CallScreen'];
+  const files = ['OfficeConsult', 'Approvals', 'DecisionSheets', 'ReferralInbox', 'OfficeChat', 'OfficeChatList', 'OfficeSchedule', 'OfficeEventForm', 'Tracker', 'ExportSheet', 'PatientProfile', 'AccountSheets', 'Accounts', 'AccountForm', 'ActivityLogs', 'OfficeProfile'];
   let checked = 0;
   for (const dir of dirs) {
     for (const file of readdirSync(new URL(`../src/${dir}`, import.meta.url)).filter((f) => files.includes(f.replace(/\.jsx$/, '')))) {
