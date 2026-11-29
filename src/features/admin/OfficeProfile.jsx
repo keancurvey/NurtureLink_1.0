@@ -11,6 +11,7 @@ import { setLanguage } from '../../i18n/index.js';
 import { useActions, useStoreState, useViewer } from '../../store/hooks.js';
 import { coverageGapsOf, pushStateOf } from '../../store/selectors.js';
 import { PasswordSheet } from '../profile/ProfileSheets.jsx';
+import UsageMeter from '../video/UsageMeter.jsx';
 
 function Row({ label, children }) {
   return (
@@ -78,6 +79,8 @@ export default function OfficeProfile() {
             {t('profile.manage')}
           </Link>
         </Card>
+
+        <UsageMeter />
 
         <Card className="stack">
           <h2 className="card__title">{t('profile.logsTitle')}</h2>
