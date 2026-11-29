@@ -103,6 +103,16 @@ export function canReadConversation(viewer, conversation, patientProfile, { assi
   return conversation.kind === 'barangay' && barangayActive === false;
 }
 
+/**
+ * The video call of a teleconsultation: only the patient it is for and the assigned midwife (a super account) may join it, so only they
+ * may be given a join token (VID-02, ACC-05). Everyone else, including the other super accounts, is refused.
+ */
+export function canJoinCall(viewer, appointment) {
+  if (!viewer?.active || !appointment || appointment.type !== 'teleconsult') return false;
+  if (viewer.role === 'patient') return appointment.patient_id === viewer.id;
+  return viewer.role === 'super' && appointment.provider_id === viewer.id;
+}
+
 /** Readings and messages made offline stay hidden from providers until they reach the server. */
 export const isQueued = (record) => record.syncState === 'queued';
 

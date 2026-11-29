@@ -4,7 +4,7 @@
 import { latency } from '../lib/latency.js';
 
 export function createActions(runtime, { delay = latency } = {}) {
-  const { core, auth, devices, alerts, profile, requests, consult, barangay, office } = runtime;
+  const { core, auth, devices, alerts, profile, requests, consult, barangay, office, video } = runtime;
   const isSuper = () => runtime.store.getState().session && runtime.store.getState().db.profiles.find((p) => p.id === runtime.store.getState().session.profile_id)?.role === 'super';
   const slow = (fn) => async (...args) => {
     await delay();
@@ -120,6 +120,24 @@ export function createActions(runtime, { delay = latency } = {}) {
     deactivate_provider: slow((profileId) => office.deactivateProvider(profileId)),
     /** Hand what a deactivated account left open to another account at the same level. */
     reassign_provider: slow((fromId, toId) => office.reassign(fromId, toId)),
+    // The video call (VID-01 to VID-09, PAT-C-05). Getting a token, joining, recording consent, ending and the notes reach the server, so they
+    // take a moment; the microphone, the camera and leaving answer at once on the phone.
+    /** Edge function video_token: a short-lived join token for the patient or the assigned midwife: answers { ok, token, room, expires_at } or { ok: false, error }. */
+    video_token: slow((appointmentId) => video.token(appointmentId)),
+    /** Join the room with the token: { appointment_id, token, mic, camera }. */
+    join_call: slow((values) => video.join(values)),
+    leave_call: (appointmentId) => video.leave(appointmentId),
+    /** Microphone and camera of the account in the call: { mic, camera }. Camera off is audio only. */
+    set_call_media: (appointmentId, values) => video.setMedia(appointmentId, values),
+    /** The midwife asks to record; recording stays off until the patient agrees. */
+    request_recording: slow((appointmentId) => video.requestRecording(appointmentId)),
+    /** The patient agrees (true) or not now (false). */
+    answer_recording: slow((appointmentId, accept) => video.answerRecording(appointmentId, accept)),
+    stop_recording: (appointmentId) => video.stopRecording(appointmentId),
+    /** The assigned midwife ends the appointment: the room closes and the 24-hour follow-up chat opens. */
+    end_appointment: slow((appointmentId) => video.endAppointment(appointmentId)),
+    /** The midwife's notes after the call: { notes }. */
+    save_call_notes: slow((appointmentId, values) => video.saveNotes(appointmentId, values)),
     /** Gear: back to the starting records, signed out. */
     reset_data: slow(() => runtime.reset()),
   };

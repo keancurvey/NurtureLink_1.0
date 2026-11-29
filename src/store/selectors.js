@@ -10,6 +10,7 @@ import { approvalItems, handledItems, pendingItems } from '../lib/approvals.js';
 import { patientCard, sortCards } from '../lib/monitor.js';
 import { trackerRow } from '../lib/tracker.js';
 import { calendarItems } from '../lib/schedule.js';
+import { qualityOf, roomState, usageStatus } from '../lib/video.js';
 import * as access from '../lib/permissions.js';
 import { byId } from './ops.js';
 
@@ -420,6 +421,48 @@ export function callTargetOf(state, viewer) {
   const own = profileOf(state, viewer.id);
   const account = state.db.profiles.find((p) => p.role === 'barangay' && p.active && p.barangay_id === own?.barangay_id && p.contact_no);
   return account ? { id: account.id, name: account.full_name, contact_no: account.contact_no } : null;
+}
+
+// ---------- The video call (Prompt 10) ----------
+
+/**
+ * The call room of a teleconsultation as the patient or the assigned midwife sees it (VID-01 to VID-07): the room state (early, open,
+ * over, ended), the two tiles (who is in the room, microphone, camera, connection), the recording, the connection failure of the viewer,
+ * the notes saved, and the way out when the call fails: the midwife chat and the phone number of the barangay account (VID-06). Null for
+ * anyone else, so a third account sees nothing of the call.
+ */
+export function callOf(state, viewer, appointmentId, now = Date.now()) {
+  const appointment = byId(state.db.appointments).get(appointmentId) ?? null;
+  if (!appointment || !access.canJoinCall(viewer, appointment)) return null;
+  const patient = profileOf(state, appointment.patient_id);
+  const provider = profileOf(state, appointment.provider_id);
+  if (!patient || !provider) return null;
+  const call = state.live.calls?.[appointment.id] ?? null;
+  const tile = (profile, role) => {
+    const here = call?.participants[profile.id] ?? null;
+    return { id: profile.id, name: profile.full_name, role, you: profile.id === viewer.id, here: Boolean(here), mic: here?.mic ?? false, camera: here?.camera ?? false, quality: qualityOf(call?.quality[profile.id], now) };
+  };
+  const tiles = { patient: tile(patient, 'patient'), provider: tile(provider, 'provider') };
+  const mine = viewer.role === 'patient' ? tiles.patient : tiles.provider;
+  const other = viewer.role === 'patient' ? tiles.provider : tiles.patient;
+  const barangayAccount = state.db.profiles.find((p) => p.role === 'barangay' && p.active && p.barangay_id === patient.barangay_id && p.contact_no);
+  const thread = state.db.conversations.find((c) => c.patient_id === patient.id && c.kind === 'midwife') ?? null;
+  return {
+    appointment,
+    room: roomState(appointment, now),
+    me: mine,
+    other,
+    recording: call?.recording ?? null,
+    failed: call?.failed[viewer.id] ?? null,
+    notes: appointment.notes ?? null,
+    chatId: thread?.id ?? null,
+    phone: barangayAccount ? { name: barangayAccount.full_name, contact_no: barangayAccount.contact_no } : null,
+  };
+}
+
+/** The month's video usage for a super account (VID-09): { used, limit, percent, warn }. Null for anyone else. */
+export function videoUsageOf(state, viewer) {
+  return viewer?.active && viewer.role === 'super' ? usageStatus(state.meta.video_usage) : null;
 }
 
 // ---------- The barangay account (Prompt 8) ----------

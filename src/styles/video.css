@@ -1,0 +1,259 @@
+/* ---------- Video call (VID-01 to VID-09) ---------- */
+.call-page {
+  max-width: var(--content-max);
+}
+.call-page__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.call {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.call__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.call__tiles {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40rem) {
+  .call__tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.call__suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.call__waiting {
+  text-align: center;
+  padding-inline: calc(var(--gear-size) + var(--gear-gap)); /* clear of the gear at the right edge */
+}
+.call__waiting-title {
+  font-weight: 600;
+}
+.call-error {
+  color: var(--alert-600);
+  font-family: var(--font-ui);
+}
+.call-panel {
+  align-items: stretch;
+}
+.call-prejoin__switches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.call-prejoin__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.call-prejoin__network {
+  display: flex;
+}
+
+/* Connection: an icon and words, so colour never carries it alone. */
+.call-network {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  min-height: 2.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  background: var(--normal-tint);
+  color: var(--ink-900);
+}
+.call-network--weak {
+  background: var(--attention-tint);
+}
+.call-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  min-height: 2.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  background: var(--alert-tint);
+  color: var(--ink-900);
+}
+
+/* Tiles */
+.call-tile {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  outline: 4px solid transparent;
+  outline-offset: -4px;
+}
+.call-tile--speaking {
+  outline-color: var(--primary-600);
+}
+.call-tile__stage {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  background: var(--primary-100);
+}
+.call-tile--video .call-tile__stage {
+  background: var(--brand-gradient);
+}
+.call-tile--away .call-tile__stage {
+  opacity: 0.6;
+}
+.call-tile__art {
+  width: 6rem;
+  height: 6rem;
+}
+.call-tile__caption {
+  padding: var(--space-3) var(--space-4);
+}
+.call-tile__name {
+  font-weight: 600;
+}
+.call-tile__role {
+  font-size: var(--text-caption);
+  color: var(--ink-600);
+}
+.call-tile__states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.call-tile__state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  color: var(--ink-900);
+}
+.call-tile__state--speaking {
+  font-weight: 500;
+  color: var(--primary-700);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .call-tile--speaking {
+    animation: call-pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes call-pulse {
+    50% {
+      outline-color: var(--lilac-400);
+    }
+  }
+}
+
+/* Controls sit just above the tab bar, edge to edge (the page has no gear space at its foot while the call is open). */
+html[data-chat] .call-page {
+  flex: 1;
+}
+.call-controls {
+  position: sticky;
+  bottom: var(--tabbar-h, 0px);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  margin-left: calc(max(var(--space-4), env(safe-area-inset-left)) * -1);
+  margin-right: calc(max(var(--space-4), env(safe-area-inset-right)) * -1);
+  padding: var(--space-3) max(var(--space-3), env(safe-area-inset-right)) var(--space-3) max(var(--space-3), env(safe-area-inset-left));
+  background: var(--surface);
+  border-top: 1px solid var(--ink-300);
+}
+.call-controls__row {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-2);
+}
+.call__hint {
+  text-align: center;
+  padding-inline: calc(var(--gear-size) + var(--gear-gap));
+}
+.call-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  padding: var(--space-2);
+  border: 1px solid var(--ink-400);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink-900);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  cursor: pointer;
+}
+.call-btn[aria-pressed='true'] {
+  background: var(--primary-100);
+  border-color: var(--primary-600);
+}
+.call-btn:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+.call-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.call-btn--leave {
+  background: var(--alert-600);
+  border-color: var(--alert-600);
+  color: var(--on-primary);
+}
+
+/* Notes after the call */
+.call-notes__saved {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+.call-notes__title {
+  font-weight: 600;
+}
+.call-notes__text {
+  white-space: pre-wrap;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+}
+
+/* Usage meter on the super Profile */
+.usage__figures {
+  font-family: var(--font-ui);
+  font-size: var(--text-lead);
+  font-variant-numeric: tabular-nums;
+}
+.usage__bar {
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-100);
+  overflow: hidden;
+}
+.usage__fill {
+  display: block;
+  height: 100%;
+  background: var(--primary-600);
+}
+.usage__fill--warn {
+  background: var(--attention-700);
+}

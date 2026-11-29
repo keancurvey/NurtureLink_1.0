@@ -19,9 +19,10 @@ import { createOffice } from './office.js';
 import { createProfileService } from './profile.js';
 import { createRequests } from './requests.js';
 import { createStore } from './store.js';
+import { createVideo } from './video.js';
 
-// notice: why the sign-in screen has something to say ('session_expired'); it is never stored.
-export const initialLive = () => ({ check: null, sos: null, notice: null });
+// notice: why the sign-in screen has something to say ('session_expired'); calls: the video rooms and who is in them, by appointment id. None of it is stored.
+export const initialLive = () => ({ check: null, sos: null, notice: null, calls: {} });
 
 /**
  * A complete state from a stored copy (or a fresh seed) and the saved session. A provider's saved session that has been
@@ -74,6 +75,7 @@ export function createRuntime({
   const consult = createConsult({ store, core, now });
   const barangay = createBarangay({ store, core, now });
   const office = createOffice({ store, core, now });
+  const video = createVideo({ store, core, now });
   const engine = createEngine({ store, core, sched, bridge, link, control, scenarios: SCENARIOS, now });
   let heartbeat = null;
   let sweeper = null;
@@ -94,6 +96,7 @@ export function createRuntime({
     consult,
     barangay,
     office,
+    video,
 
     /**
      * Start up: finish a run a reload cut short, upload what is still queued (when online), keep devices' last-seen
@@ -106,10 +109,11 @@ export function createRuntime({
       if (core.isOnline()) core.flushQueue();
       if (!heartbeat) heartbeat = setRepeat(() => control.heartbeat(), heartbeatMs);
       // The escalation sweep (ALR-05) looks every second for an alert nobody acknowledged in time; the same sweep sends the
-      // reminders that have come due (PAT-S-04).
+      // reminders that have come due (PAT-S-04) and closes the video rooms whose window has passed (VID-07).
       const sweep = () => {
         core.sweepEscalations();
         core.sweepReminders();
+        video.sweep();
       };
       sweep();
       if (!sweeper) sweeper = setRepeat(sweep, sweepMs);

@@ -39,6 +39,18 @@ export const DEFAULT_TIMING = 'quick';
 // Video usage this month (VID-09, PLAN.md Section 5.8).
 export const VIDEO_USAGE = { limitMinutes: 10000, usedMinutes: 6420, warnAt: 0.8 };
 
+// Video call rules (VID-02, VID-04, VID-05). Proposed values, like the other rules: how long a join token lasts (never past the end of the
+// call window), how long a weak connection lasts before it recovers (in real time; Quick timing is three times shorter), how long a
+// speaker holds the floor in the call, the notes the midwife saves after the call, and the version of the recording consent.
+export const VIDEO = {
+  tokenMinutes: 15,
+  weakSeconds: 120,
+  speakSeconds: 2.8,
+  notesMin: 2,
+  notesMax: 500,
+  recordingConsentVersion: '1.0',
+};
+
 /** Nested object -> table rows [{ key: 'fhr.min', value: 110 }] (spec 6.1 thresholds table). */
 export function flattenThresholds(tree, prefix = '') {
   const rows = [];
