@@ -25,10 +25,6 @@
     "calendar": "Calendar",
     "tracker": "Pregnancy Tracker"
   },
-  "empty": {
-    "title": "Nothing to show here yet",
-    "body": "Your information will appear on this screen."
-  },
   "splash": {
     "loading": "Loading NurtureLink"
   },

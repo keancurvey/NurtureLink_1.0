@@ -25,10 +25,6 @@
     "calendar": "Kalendaryo",
     "tracker": "Pregnancy Tracker"
   },
-  "empty": {
-    "title": "Wala pang ipapakita rito",
-    "body": "Lalabas sa screen na ito ang iyong impormasyon."
-  },
   "splash": {
     "loading": "Nilo-load ang NurtureLink"
   },

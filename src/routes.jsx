@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Splash from './components/layout/Splash.jsx';
-import TempPage from './components/layout/TempPage.jsx';
 import { NAV } from './components/layout/navItems.js';
 import ChangePassword from './features/auth/ChangePassword.jsx';
 import Consent from './features/auth/Consent.jsx';
@@ -11,6 +10,7 @@ import SignIn from './features/auth/SignIn.jsx';
 import SignUp from './features/auth/SignUp.jsx';
 import AlertDetail from './features/alerts/AlertDetail.jsx';
 import PairingWizard from './features/devices/PairingWizard.jsx';
+import HeleScreen from './features/hele/HeleScreen.jsx';
 import CheckScreen from './features/home/CheckScreen.jsx';
 import Home from './features/home/Home.jsx';
 import NotificationCenter from './features/notifications/NotificationCenter.jsx';
@@ -73,6 +73,7 @@ export default function AppRoutes() {
             if (role === 'patient' && item.path === 'schedule') return <Route key={item.path} path={item.path} element={<Schedule />} />;
             if (role === 'patient' && item.path === 'profile') return <Route key={item.path} path={item.path} element={<Profile />} />;
             if (role === 'patient' && item.path === 'consult') return <Route key={item.path} path={item.path} element={<Consult />} />;
+            if (role === 'patient' && item.path === 'hele') return <Route key={item.path} path={item.path} element={<HeleScreen />} />;
             if (role === 'barangay' && item.path === 'monitor') return <Route key={item.path} path={item.path} element={<Monitor />} />;
             if (role === 'barangay' && item.path === 'chat') return <Route key={item.path} path={item.path} element={<BarangayChatList />} />;
             if (role === 'barangay' && item.path === 'calendar') return <Route key={item.path} path={item.path} element={<BarangayCalendar />} />;
@@ -81,7 +82,7 @@ export default function AppRoutes() {
             if (role === 'super' && item.path === 'consult') return <Route key={item.path} path={item.path} element={<OfficeConsult />} />;
             if (role === 'super' && item.path === 'schedule') return <Route key={item.path} path={item.path} element={<OfficeSchedule />} />;
             if (role === 'super' && item.path === 'profile') return <Route key={item.path} path={item.path} element={<OfficeProfile />} />;
-            return <Route key={item.path} path={item.path} element={<TempPage titleKey={`nav.${item.key}`} art={item.art} />} />;
+            return null;
           })}
           {role === 'patient' ? (
             <>

@@ -9,6 +9,7 @@ import './styles/home.css';
 import './styles/alerts.css';
 import './styles/schedule.css';
 import './styles/consult.css';
+import './styles/hele.css';
 import './styles/monitor.css';
 import './styles/office.css';
 import './styles/video.css';

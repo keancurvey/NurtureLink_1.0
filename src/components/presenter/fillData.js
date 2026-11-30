@@ -64,3 +64,10 @@ export const EVENT_FILL = {
 
 /** What the gear types into the create account form (PLAN.md Section 7: Super, create account form): a new barangay account for Barangay 14. */
 export const ACCOUNT_FILL = { role: 'barangay', full_name: 'Lorna Villarin', email: 'lorna.villarin@nurturelink.ph', contact_no: '0917 555 0321', barangay_id: 'brgy-14', language: 'fil' };
+
+/** What the gear types into Hele AI's message box (PLAN.md Section 7: Fill a question): a common question, an app question and a danger sign in Taglish. */
+export const HELE_FILLS = {
+  common: { en: 'What can I do about heartburn?', fil: 'Ano po ang puwede kong gawin sa heartburn?' },
+  app: { en: 'How do I pair my belt?', fil: 'Paano ko po ipapares ang belt ko?' },
+  danger: { en: 'Dumudugo ako nang malakas at hindi ko maramdaman si baby', fil: 'Dumudugo ako nang malakas at hindi ko maramdaman si baby' },
+};

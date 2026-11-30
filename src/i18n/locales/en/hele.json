@@ -1,1 +1,35 @@
-{}
+{
+  "title": "Hele AI",
+  "name": "Hele AI",
+  "subtitle": "Questions about your pregnancy and the app",
+  "guidance": "Hele AI gives general guidance only. It does not diagnose, prescribe or explain your own readings, and it does not replace your midwife or doctor. NurtureLink is a prototype and not a certified diagnostic device.",
+  "offline": "You are offline. Hele AI still answers the common questions on this phone.",
+  "intro": "Hello! Ask me a common question about pregnancy or about using NurtureLink. You can write in English, Filipino or both.",
+  "thread": "Conversation with Hele AI",
+  "typing": "Hele AI is writing",
+  "areas": {
+    "label": "Topics",
+    "pregnancy": "Pregnancy",
+    "app": "Using the app"
+  },
+  "chips": {
+    "label": "Suggested questions",
+    "more": "More questions",
+    "less": "Fewer questions"
+  },
+  "composer": {
+    "label": "Your question for Hele AI",
+    "placeholder": "Write your question",
+    "send": "Send question"
+  },
+  "handoff": {
+    "chat": "Message my barangay health team",
+    "book": "Request a visit",
+    "call": "Call {{name}}"
+  },
+  "error": {
+    "empty": "Write your question first.",
+    "tooLong": "That question is too long. Please shorten it.",
+    "not_allowed": "Hele AI is for patient accounts only."
+  }
+}

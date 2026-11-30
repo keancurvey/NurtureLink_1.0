@@ -1,1 +1,35 @@
-{}
+{
+  "title": "Hele AI",
+  "name": "Hele AI",
+  "subtitle": "Mga tanong tungkol sa pagbubuntis at sa app",
+  "guidance": "Pangkalahatang gabay lang ang ibinibigay ng Hele AI. Hindi ito nagdi-diagnose, hindi nagrereseta at hindi nagpapaliwanag ng sarili mong mga sukat, at hindi ito pamalit sa iyong midwife o doktor. Ang NurtureLink ay prototype at hindi sertipikadong diagnostic device.",
+  "offline": "Offline ka. Sinasagot pa rin ng Hele AI sa phone na ito ang mga karaniwang tanong.",
+  "intro": "Kumusta! Magtanong ka tungkol sa pagbubuntis o sa paggamit ng NurtureLink. Puwede kang sumulat sa English, Filipino o pinaghalo.",
+  "thread": "Usapan kay Hele AI",
+  "typing": "Sumusulat si Hele AI",
+  "areas": {
+    "label": "Mga paksa",
+    "pregnancy": "Pagbubuntis",
+    "app": "Paggamit ng app"
+  },
+  "chips": {
+    "label": "Mga mungkahing tanong",
+    "more": "Iba pang tanong",
+    "less": "Mas kaunting tanong"
+  },
+  "composer": {
+    "label": "Ang tanong mo para kay Hele AI",
+    "placeholder": "Isulat ang tanong mo",
+    "send": "Ipadala ang tanong"
+  },
+  "handoff": {
+    "chat": "Mag-message sa barangay health team ko",
+    "book": "Humiling ng pagbisita",
+    "call": "Tawagan si {{name}}"
+  },
+  "error": {
+    "empty": "Isulat muna ang tanong mo.",
+    "tooLong": "Masyadong mahaba ang tanong. Paikliin po.",
+    "not_allowed": "Para sa mga account ng pasyente lang ang Hele AI."
+  }
+}

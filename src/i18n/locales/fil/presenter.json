@@ -172,6 +172,9 @@
     "booking": "Punan ang hiling",
     "visitNote": "Punan ang form",
     "event": "Punan ang form",
-    "account": "Ilagay ang bagong barangay account (pangalan, email, contact)"
+    "account": "Ilagay ang bagong barangay account (pangalan, email, contact)",
+    "heleCommon": "Punan ng karaniwang tanong sa pagbubuntis",
+    "heleApp": "Punan ng tanong tungkol sa app",
+    "heleDanger": "Punan ng tanong tungkol sa danger sign sa Taglish"
   }
 }

@@ -86,5 +86,14 @@
       "link_lost": "A device lost its connection. Connect it below and try again.",
       "clock_not_synced": "The belt has not set its clock yet. Connect it again and try once more."
     }
+  },
+  "heartbeat": {
+    "title": "Heartbeat",
+    "play": "Play the heartbeat",
+    "stop": "Stop the heartbeat",
+    "playing": "Playing the heartbeat of this check",
+    "hint": "A sound made from the beats the belt counted. It is not a recording.",
+    "none": "No heartbeat sound is available for this check.",
+    "unsupported": "This phone cannot play the heartbeat sound."
   }
 }

@@ -86,5 +86,14 @@
       "link_lost": "Nawalan ng koneksyon ang isang device. Ikonekta ito sa ibaba at subukan ulit.",
       "clock_not_synced": "Hindi pa naitatakda ng belt ang oras nito. Ikonekta ulit ito at subukan muli."
     }
+  },
+  "heartbeat": {
+    "title": "Tibok ng puso",
+    "play": "Patugtugin ang tibok ng puso",
+    "stop": "Ihinto ang tibok ng puso",
+    "playing": "Pinapatugtog ang tibok ng puso ng check na ito",
+    "hint": "Tunog na gawa sa mga tibok na binilang ng belt. Hindi ito recording.",
+    "none": "Walang tunog ng tibok ng puso para sa check na ito.",
+    "unsupported": "Hindi kayang patugtugin ng phone na ito ang tunog ng tibok ng puso."
   }
 }

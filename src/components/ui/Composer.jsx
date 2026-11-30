@@ -11,8 +11,9 @@ const MAX_ROWS_REM = 8;
  * moves above it. Controlled by the screen: the text, the attachment ({ url } from her own phone or { art } a drawn picture),
  * and what is wrong. The picker takes a photo from her own phone; nothing asks for the camera.
  */
-export default function Composer({ value, onChange, attachment, onPickFile, onRemoveAttachment, onSend, busy = false, error = null, note = null, disabled = false }) {
+export default function Composer({ value, onChange, attachment, onPickFile, onRemoveAttachment, onSend, busy = false, error = null, note = null, disabled = false, attachable = true, labels = null }) {
   const { t } = useTranslation('consult');
+  const text = { label: t('composer.label'), placeholder: t('composer.placeholder'), send: t('composer.send'), ...labels };
   const formRef = useRef(null);
   const areaRef = useRef(null);
   const fileRef = useRef(null);
@@ -40,7 +41,7 @@ export default function Composer({ value, onChange, attachment, onPickFile, onRe
         </p>
       ) : null}
       {note ? <p className="composer__note">{note}</p> : null}
-      {attachment ? (
+      {attachable && attachment ? (
         <div className="composer__attachment">
           {attachment.url ? <img className="composer__thumb" src={attachment.url} alt="" /> : <ChatPhoto className="composer__thumb" name={attachment.art} label="" />}
           <span className="composer__attached">{t('composer.attached')}</span>
@@ -50,22 +51,26 @@ export default function Composer({ value, onChange, attachment, onPickFile, onRe
         </div>
       ) : null}
       <div className="composer__row">
-        <button type="button" className="icon-btn composer__attach" onClick={() => fileRef.current?.click()} disabled={disabled || busy} aria-label={t('composer.attach')}>
-          <ImagePlus size={24} aria-hidden="true" />
-        </button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (file) onPickFile(file);
-          }}
-        />
+        {attachable ? (
+          <>
+            <button type="button" className="icon-btn composer__attach" onClick={() => fileRef.current?.click()} disabled={disabled || busy} aria-label={t('composer.attach')}>
+              <ImagePlus size={24} aria-hidden="true" />
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                if (file) onPickFile(file);
+              }}
+            />
+          </>
+        ) : null}
         <label className="visually-hidden" htmlFor="composer-text">
-          {t('composer.label')}
+          {text.label}
         </label>
         <textarea
           id="composer-text"
@@ -73,7 +78,7 @@ export default function Composer({ value, onChange, attachment, onPickFile, onRe
           className="composer__input"
           rows={1}
           value={value}
-          placeholder={t('composer.placeholder')}
+          placeholder={text.placeholder}
           enterKeyHint="send"
           disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
@@ -84,7 +89,7 @@ export default function Composer({ value, onChange, attachment, onPickFile, onRe
             }
           }}
         />
-        <button type="submit" className="composer__send" disabled={disabled || busy} aria-label={t('composer.send')} aria-busy={busy || undefined}>
+        <button type="submit" className="composer__send" disabled={disabled || busy} aria-label={text.send} aria-busy={busy || undefined}>
           {busy ? <span className="btn__spinner" aria-hidden="true" /> : <Send size={24} aria-hidden="true" />}
         </button>
       </div>

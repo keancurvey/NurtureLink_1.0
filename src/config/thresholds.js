@@ -119,3 +119,19 @@ export const OFFICE = {
   handledShown: 5, // handled requests shown under the open ones, before "Show more"
   logShown: 15, // rows of an activity log shown before "Show more"
 };
+
+// Hele AI (PAT-A-01 to PAT-A-06). Proposed values, like the other rules: the longest question, how many suggested questions show
+// before "More questions", and the matcher's limits. The knowledge base itself is in sim/heleKb.js.
+export const HELE = {
+  questionMax: 300,
+  chipsShown: 6,
+  historyMax: 60, // messages kept on screen for one visit; the oldest go first
+  minScore: 3, // the least a knowledge-base entry must score to answer
+};
+
+// The heartbeat sound (PAT-H-07, FW-B-17). Proposed values: how much of a check's valid beats are played, and the sound itself.
+export const HEARTBEAT = {
+  maxSeconds: 12, // the clip is made from the first valid windows, up to this length
+  dubDelayMs: 130, // the second sound of a beat follows the first by this long
+  gain: 0.5,
+};
