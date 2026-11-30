@@ -91,6 +91,10 @@ export const VITALS_FLAG = {
 };
 
 export const FHR_TYPE = { WINDOW: 1, SUMMARY: 2 };
+/** Belt Beat Events (FW-B-17): type 1 carries the times of detected beats. */
+export const BEAT_TYPE = { TIMES: 1 };
+/** Most beats one Beat Events packet holds: a 6-byte header and a u16 for each beat fill the 20 bytes of spec 7.1. */
+export const BEAT_MAX_PER_PACKET = 6;
 export const VITALS_TYPE = { BURST: 1 };
 export const SOS_TYPE = { PRESSED: 1, CANCELLED: 2 };
 
@@ -106,6 +110,8 @@ export const PACKET_LENGTH = {
   bandSos: 10,
   bandStatus: 5, // proposed: spec 7.1 lists the fields (state, flags, battery, fault), not the layout
   endOfReplay: 5,
+  beatEventsHeader: 6, // proposed: spec 7.1 lists the Beat Events characteristic (0007), not the layout
+  beatEventsMax: 18,
 };
 
 function writer(length) {
@@ -236,6 +242,37 @@ export function decodeBeltFhr(input) {
     clockUnsynced: Boolean(flags & FHR_FLAG.CLOCK_UNSYNCED),
     outOfRange: Boolean(flags & FHR_FLAG.OUT_OF_RANGE),
     partial: Boolean(flags & FHR_FLAG.PARTIAL),
+  };
+}
+
+// ---------- Belt Beat Events (6 bytes plus 2 for each beat, at most 20) ----------
+// Proposed layout (spec 7.1 names the characteristic and says it carries beat timestamps, FW-B-17, but gives no bytes):
+//   0 type u8 (1 = beat times)   1 window_seq u32 (the FHR window the beats belong to)   5 count u8   6.. u16 per beat:
+//   milliseconds from the start of that window. Never audio: only the times of the beats.
+
+export function encodeBeatEvents({ windowSeq, offsetsMs }) {
+  const count = int(offsetsMs.length, 1, BEAT_MAX_PER_PACKET, 'count');
+  const { bytes, view } = writer(PACKET_LENGTH.beatEventsHeader + 2 * count);
+  view.setUint8(0, BEAT_TYPE.TIMES);
+  view.setUint32(1, int(windowSeq, 0, 0xffffffff, 'window_seq'), true);
+  view.setUint8(5, count);
+  offsetsMs.forEach((offset, index) => view.setUint16(PACKET_LENGTH.beatEventsHeader + 2 * index, int(offset, 0, 65535, 'offset'), true));
+  return bytes;
+}
+
+export function decodeBeatEvents(input) {
+  const bytes = asBytes(input);
+  const header = PACKET_LENGTH.beatEventsHeader;
+  if (bytes.length < header + 2 || bytes.length > PACKET_LENGTH.beatEventsMax) throw new RangeError(`Beat Events packet must be ${header + 2} to ${PACKET_LENGTH.beatEventsMax} bytes, got ${bytes.length}`);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const count = view.getUint8(5);
+  if (view.getUint8(0) !== BEAT_TYPE.TIMES) throw new RangeError('Unknown Beat Events type');
+  if (bytes.length !== header + 2 * count) throw new RangeError(`Beat Events packet with ${count} beats must be ${header + 2 * count} bytes, got ${bytes.length}`);
+  return {
+    type: BEAT_TYPE.TIMES,
+    windowSeq: view.getUint32(1, true),
+    count,
+    offsetsMs: Array.from({ length: count }, (_, index) => view.getUint16(header + 2 * index, true)),
   };
 }
 

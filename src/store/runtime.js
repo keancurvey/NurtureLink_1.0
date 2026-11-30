@@ -13,6 +13,7 @@ import { createAuth } from './auth.js';
 import { createBarangay } from './barangay.js';
 import { createCheckBridge } from './checkBridge.js';
 import { createConsult } from './consult.js';
+import { createHele } from './hele.js';
 import { createCore } from './core.js';
 import { createDevices } from './devices.js';
 import { createOffice } from './office.js';
@@ -22,7 +23,7 @@ import { createStore } from './store.js';
 import { createVideo } from './video.js';
 
 // notice: why the sign-in screen has something to say ('session_expired'); calls: the video rooms and who is in them, by appointment id. None of it is stored.
-export const initialLive = () => ({ check: null, sos: null, notice: null, calls: {} });
+export const initialLive = () => ({ check: null, sos: null, notice: null, calls: {}, hele: null });
 
 /**
  * A complete state from a stored copy (or a fresh seed) and the saved session. A provider's saved session that has been
@@ -73,6 +74,7 @@ export function createRuntime({
   const profile = createProfileService({ store, core, now });
   const requests = createRequests({ store, core, now });
   const consult = createConsult({ store, core, now });
+  const hele = createHele({ store, core, now });
   const barangay = createBarangay({ store, core, now });
   const office = createOffice({ store, core, now });
   const video = createVideo({ store, core, now });
@@ -94,6 +96,7 @@ export function createRuntime({
     profile,
     requests,
     consult,
+    hele,
     barangay,
     office,
     video,

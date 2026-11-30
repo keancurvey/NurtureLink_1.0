@@ -7,6 +7,7 @@ import { encodeCommand } from './packets.js';
 export const CHANNEL = {
   STATUS: 'status', // belt and band Status
   FHR: 'fhr', // belt FHR Result (live windows and the summary)
+  BEATS: 'beats', // belt Beat Events (0007): the times of detected beats for the heartbeat sound (FW-B-17)
   VITALS: 'vitals', // band Vitals
   SOS: 'sos', // band SOS
   STORED: 'stored', // Stored Records replay, and the end-of-replay packet

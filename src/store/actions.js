@@ -4,7 +4,7 @@
 import { latency } from '../lib/latency.js';
 
 export function createActions(runtime, { delay = latency } = {}) {
-  const { core, auth, devices, alerts, profile, requests, consult, barangay, office, video } = runtime;
+  const { core, auth, devices, alerts, profile, requests, consult, hele, barangay, office, video } = runtime;
   const isSuper = () => runtime.store.getState().session && runtime.store.getState().db.profiles.find((p) => p.id === runtime.store.getState().session.profile_id)?.role === 'super';
   const slow = (fn) => async (...args) => {
     await delay();
@@ -81,6 +81,16 @@ export function createActions(runtime, { delay = latency } = {}) {
     send_message: slow((values) => consult.sendMessage(values)),
     /** She has this thread open: what the other side wrote is seen. */
     mark_seen: (conversationId) => consult.markSeen(conversationId),
+    // Hele AI (PAT-A-01 to PAT-A-06). The answer comes from the knowledge base kept on the phone, so it works with no connection; it
+    // waits twice as long as other actions so the typing looks natural. The suggested questions are there at once.
+    /** Edge function hele_chat: { text, lang } answers { ok, reply } or { ok: false, error }. */
+    hele_chat: async (values) => {
+      await delay();
+      await delay();
+      return hele.chat(values);
+    },
+    /** The suggested questions of one area ('pregnancy' or 'app') in one language. */
+    hele_faq: (area, lang) => hele.faq(area, lang),
     /** A booking request: { type, preferred_date, window, reason }. Answers { ok, queued } or { ok: false, error, errors? }. */
     request_booking: slow((values) => requests.requestBooking(values)),
     // The barangay account (BRG-M-04 to BRG-M-06, BRG-K-01). Writing to the record reaches the server, so it takes a moment;

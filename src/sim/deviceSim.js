@@ -9,6 +9,7 @@ import { batteryLevel, voltageForPct } from '../lib/battery.js';
 import { CHANNEL, createDeviceLink } from '../lib/deviceLink.js';
 import {
   BAND_STATE,
+  BEAT_MAX_PER_PACKET,
   BELT_STATE,
   FHR_FLAG,
   FHR_TYPE,
@@ -20,6 +21,7 @@ import {
   encodeBandSos,
   encodeBandStatus,
   encodeBandVitals,
+  encodeBeatEvents,
   encodeBeltFhr,
   encodeBeltStatus,
   encodeEndOfReplay,
@@ -58,6 +60,23 @@ function hashSeed(text, n) {
     hash = Math.imul(hash, 16777619);
   }
   return hash >>> 0;
+}
+
+/**
+ * The beats the belt detects inside one valid window (FW-B-17): offsets in milliseconds from the start of the window, spaced
+ * by the window's rate with a little natural variation. Sent as Beat Events packets of at most six beats; never audio.
+ */
+export function beatPackets({ windowSeq, fhr, windowMs, rng }) {
+  const interval = 60000 / fhr;
+  const offsets = [];
+  let at = rng.next() * interval;
+  while (at < windowMs) {
+    offsets.push(Math.round(at));
+    at += interval * (1 + (rng.next() - 0.5) * 0.06);
+  }
+  const packets = [];
+  for (let i = 0; i < offsets.length; i += BEAT_MAX_PER_PACKET) packets.push(encodeBeatEvents({ windowSeq, offsetsMs: offsets.slice(i, i + BEAT_MAX_PER_PACKET) }));
+  return packets;
 }
 
 /** Seconds of exposure left in the rolling window (FW-B-09). */
@@ -140,12 +159,17 @@ export function planBeltCheck({ serial, firstSeq, sessionId, startMs, durationS,
   steps.push({ at, kind: 'state', state: 'ACQUIRE', contact: 0b111 });
 
   const windows = [];
+  const beatRng = createRng(hashSeed(`${serial}:beats`, firstSeq)); // its own stream, so the windows above stay as they were
   for (let k = 1; k <= count; k += 1) {
     const value = windowValues(k, sig, rng, clockSynced);
     windows.push(value);
     const seq = firstSeq + k - 1;
     const bytes = encodeBeltFhr({ type: FHR_TYPE.WINDOW, sessionId, seq, tEpoch: stamp(at + k * windowMs), element: 1 + (k % 3), ...value });
     steps.push({ at: at + k * windowMs, kind: 'window', seq, bytes });
+    // The belt detects beats only in a window it counts as valid, and sends their times just after the window (Beat Events).
+    if (value.fhr > 0 && (value.flags & DISCARDED) === 0) {
+      steps.push({ at: at + k * windowMs + 10, kind: 'beats', packets: beatPackets({ windowSeq: seq, fhr: value.fhr, windowMs, rng: beatRng }) });
+    }
   }
 
   // The belt's own summary: median of the valid windows and the share of valid windows (spec 7.2).
@@ -253,6 +277,10 @@ export function createDeviceSim({ world, sched, now = Date.now }) {
   function runStep(serial, token, plan, step) {
     const hardware = world.get(serial);
     if (!hardware || hardware.run_token !== token) return; // stopped, or a newer run took over
+    if (step.kind === 'beats') {
+      for (const packet of step.packets) emit(serial, CHANNEL.BEATS, packet); // not kept in the ring buffer: beat times are only for the sound
+      return;
+    }
     if (step.kind === 'state') {
       const finished = step.state === 'IDLE';
       world.patch(serial, { state: finished ? idleState(hardware) : step.state, contact: step.contact ?? 0, ...(finished ? { run_token: null } : {}) });

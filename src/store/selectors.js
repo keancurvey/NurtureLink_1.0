@@ -336,6 +336,13 @@ export const heleLoggingOf = (state, viewer) => {
   return Boolean(hele) && !hele.withdrawn_at;
 };
 
+const NO_HELE_MESSAGES = Object.freeze([]);
+/** Her own conversation with Hele AI (PAT-A-01): what she asked and what Hele answered. It lives only on this device and goes with her sign-out. */
+export const heleThreadOf = (state, viewer) => {
+  const hele = state.live?.hele;
+  return hele && viewer && hele.patient_id === viewer.id ? hele.messages : NO_HELE_MESSAGES;
+};
+
 // ---------- What the gear fills in (presenter only; nothing here reaches a screen's own text) ----------
 
 /** The contact (an email for providers, a number for patients) and password of an account, for the gear's fill. */

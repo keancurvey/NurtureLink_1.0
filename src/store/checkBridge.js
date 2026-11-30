@@ -13,10 +13,12 @@ import {
   decodeBandSos,
   decodeBandStatus,
   decodeBandVitals,
+  decodeBeatEvents,
   decodeBeltFhr,
   decodeBeltStatus,
   decodeStored,
 } from '../lib/packets.js';
+import { buildClip } from '../lib/heartbeat.js';
 import { flagMaternalMatches, summarizeCheck } from '../lib/readings.js';
 
 const WINDOW_MS = DEVICE_DEFAULTS.belt.windowS * 1000;
@@ -41,7 +43,7 @@ export function createCheckBridge({ store, core, link, sched, now = Date.now }) 
   const setCheck = (patch) => store.dispatch({ type: 'live', patch: { check: { ...state().live.check, ...patch } } });
 
   function begin(patientId, beltSerial, bandSerial, { durationS, source }) {
-    const run = { patientId, beltSerial, bandSerial, source, windows: [], bandFailed: false, startedAt: now() };
+    const run = { patientId, beltSerial, bandSerial, source, windows: [], beats: new Map(), bandFailed: false, startedAt: now() };
     active.set(patientId, run);
     store.dispatch({
       type: 'live',
@@ -55,6 +57,7 @@ export function createCheckBridge({ store, core, link, sched, now = Date.now }) 
           started_at: run.startedAt,
           session_id: null,
           reason: null,
+          beats: [], // the beats of the finished check as a short clip (PAT-H-07); times in ms, only for the result screen
         },
       },
     });
@@ -237,7 +240,19 @@ export function createCheckBridge({ store, core, link, sched, now = Date.now }) 
       source: run.source,
     });
     if (session) link.ackStored(run.beltSerial, packet.seq);
-    setCheck({ phase: 'complete', windows: run.windows.length, session_id: session?.id ?? null });
+    // The heartbeat sound (PAT-H-07): the beats of the windows that count, after the maternal comparison. Never kept with the record.
+    const clip = session
+      ? buildClip({ windows: state().db.fetal_readings.filter((row) => row.session_id === session.id).sort((a, b) => a.device_seq - b.device_seq), beats: run.beats })
+      : [];
+    setCheck({ phase: 'complete', windows: run.windows.length, session_id: session?.id ?? null, beats: clip });
+  }
+
+  /** Beat Events (FW-B-17): the times of detected beats, kept per window until the check ends. Not stored, not uploaded. */
+  function onBeats(device, bytes) {
+    const run = active.get(device.patient_id);
+    if (!run || run.beltSerial !== device.serial) return;
+    const packet = decodeBeatEvents(bytes);
+    run.beats.set(packet.windowSeq, [...(run.beats.get(packet.windowSeq) ?? []), ...packet.offsetsMs]);
   }
 
   function onVitals(device, bytes) {
@@ -323,6 +338,7 @@ export function createCheckBridge({ store, core, link, sched, now = Date.now }) 
     else if (event.channel === CHANNEL.STATUS) onStatus(device, event.data);
     else if (event.channel === CHANNEL.BATTERY) core.recordDeviceStatus(device.serial, { battery: asBytes(event.data)[0], charging: device.charging });
     else if (event.channel === CHANNEL.FHR) onFhr(device, event.data);
+    else if (event.channel === CHANNEL.BEATS) onBeats(device, event.data);
     else if (event.channel === CHANNEL.VITALS) onVitals(device, event.data);
     else if (event.channel === CHANNEL.SOS) handleSos(device, decodeBandSos(event.data));
     else if (event.channel === CHANNEL.STORED) onStored(device, event.data);
