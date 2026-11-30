@@ -9,6 +9,7 @@ import StatusBadge from '../../components/ui/StatusBadge.jsx';
 import { formatDateTime } from '../../lib/format.js';
 import { useActions, useStoreValue, useViewer } from '../../store/hooks.js';
 import { liveCheckOf } from '../../store/selectors.js';
+import Heartbeat from './Heartbeat.jsx';
 import CheckStatus from './CheckStatus.jsx';
 import ReadingsGrid from './ReadingsGrid.jsx';
 import { reasonText } from './reasons.js';
@@ -79,6 +80,7 @@ export default function CheckScreen() {
               <p className="card__meta">{formatDateTime(result.session.ended_at, i18n.language)}</p>
               <ReadingsGrid summary={result.session.summary} statuses={result.statuses} />
               {result.statuses.overall && result.statuses.overall !== 'normal' ? <p className="card__note">{t('last.worried')}</p> : null}
+              <Heartbeat clip={live.beats ?? []} />
             </>
           ) : null}
           <Button block onClick={leave}>
