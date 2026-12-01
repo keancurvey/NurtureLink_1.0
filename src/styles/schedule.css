@@ -29,6 +29,9 @@
 /* Seven dates of at least 48 px fit a 360 px phone only when the card reaches closer to the edges. */
 .calendar-card {
   margin-inline: calc(var(--space-3) * -1);
+  padding-inline: 0;
+}
+.calendar-card .calendar__head {
   padding-inline: var(--space-2);
 }
 .calendar__day {
@@ -56,7 +59,7 @@
   box-shadow: var(--focus-ring);
 }
 .calendar__day--outside {
-  color: var(--ink-400);
+  color: var(--ink-600);
 }
 .calendar__day--marked {
   background: var(--primary-100);
@@ -213,6 +216,8 @@
 }
 .profile__who {
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-1);
@@ -220,6 +225,7 @@
 .profile__name {
   margin: 0;
   font-size: var(--text-h2);
+  overflow-wrap: anywhere;
 }
 .photo__preview {
   display: flex;

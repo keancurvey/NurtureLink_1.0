@@ -101,6 +101,13 @@ a {
   }
   .card--interactive,
   .btn,
+  .btn__spinner,
+  .toggle__track,
+  .toggle__knob,
+  .gear,
+  .icon-btn,
+  .calendar__day,
+  .upcoming__row,
   .push,
   .sos__fill,
   .emergency__ring,

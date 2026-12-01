@@ -112,6 +112,7 @@
 /* Cards of the super account's lists sit in two columns from 1024 px. */
 .office-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -182,6 +183,7 @@
 
 .approval .booking__title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }

@@ -305,8 +305,10 @@
 }
 .tabs__tab {
   flex: 1;
+  min-width: 0;
   min-height: var(--tap);
   padding: 0 var(--space-4);
+  overflow-wrap: anywhere;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
@@ -694,4 +696,62 @@
   font-family: var(--font-ui);
   font-weight: 500;
   text-decoration: underline;
+}
+
+/* ---------- Large text: long words break, rows wrap and nothing pushes the page sideways ---------- */
+.page__title,
+.profile__name,
+.booking__title,
+.thread__name,
+.thread__time,
+.upcoming__title,
+.upcoming__when,
+.upcoming__days,
+.card__meta,
+.vital__label,
+.badge {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.thread__body,
+.upcoming__body,
+.booking__head,
+.vital {
+  min-width: 0;
+}
+.thread__time {
+  flex: 0 1 auto;
+}
+.upcoming__row {
+  flex-wrap: wrap;
+}
+.upcoming__days {
+  flex: 0 1 auto;
+}
+.profile__head {
+  flex-wrap: wrap;
+}
+
+.btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.booking {
+  min-width: 0;
+}
+.tabbar__item {
+  overflow-wrap: anywhere;
+}
+.icon-btn {
+  flex: none;
+}
+.calendar__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chat__title,
+.patient-card__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

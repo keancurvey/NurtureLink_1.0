@@ -18,6 +18,7 @@
     "worried": "Kung nag-aalala ka, makipag-ugnayan sa barangay health worker o midwife mo.",
     "sync": {
       "waiting": "Naghihintay ma-sync",
+      "syncing": "Sini-sync",
       "synced": "Huling na-sync {{time}}"
     }
   },

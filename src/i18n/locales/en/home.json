@@ -18,6 +18,7 @@
     "worried": "If you are worried, contact your barangay health worker or midwife.",
     "sync": {
       "waiting": "Waiting to sync",
+      "syncing": "Syncing",
       "synced": "Last synced {{time}}"
     }
   },
