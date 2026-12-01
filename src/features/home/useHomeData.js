@@ -28,6 +28,7 @@ export function useHomeData() {
       statuses: session ? checkStatuses(session.summary, thresholds, windows) : null,
       waiting: waitingToSync(state, viewer, viewer.id),
       syncedAt: state.meta.last_synced_at,
+      online: state.meta.connection !== 'offline',
       verdict: checkNowState({ devices, checking: running, thresholds }),
     };
   }, [state, viewer]);

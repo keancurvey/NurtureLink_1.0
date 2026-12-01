@@ -8,7 +8,7 @@ import ReadingsGrid from './ReadingsGrid.jsx';
 import { useNow } from './useNow.js';
 
 /** PAT-H-01 and PAT-H-06: the last check with its date and time, the four readings with statuses, and whether it has been uploaded. */
-export default function LastCheckCard({ session, statuses, waiting, syncedAt }) {
+export default function LastCheckCard({ session, statuses, waiting, syncedAt, online = true }) {
   const { t, i18n } = useTranslation('home');
   const now = useNow(30000);
   const lang = i18n.language;
@@ -32,7 +32,7 @@ export default function LastCheckCard({ session, statuses, waiting, syncedAt }) 
       <ReadingsGrid summary={session.summary} statuses={statuses} />
       {statuses.overall && statuses.overall !== 'normal' ? <p className="card__note">{t('last.worried')}</p> : null}
       <div className="card__sync">
-        {waiting > 0 ? <Badge status="info">{t('last.sync.waiting')}</Badge> : null}
+        {waiting > 0 ? <Badge status="info">{t(online ? 'last.sync.syncing' : 'last.sync.waiting')}</Badge> : null}
         {syncedAt ? <span className="card__meta">{t('last.sync.synced', { time: formatRelative(syncedAt, now, lang) })}</span> : null}
       </div>
     </Card>

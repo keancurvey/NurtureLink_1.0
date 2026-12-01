@@ -64,7 +64,7 @@ export default function Home() {
           </EmptyState>
         </Card>
         <PatientNotices />
-        <LastCheckCard session={data.session} statuses={data.statuses} waiting={data.waiting} syncedAt={data.syncedAt} />
+        <LastCheckCard session={data.session} statuses={data.statuses} waiting={data.waiting} syncedAt={data.syncedAt} online={data.online} />
       </section>
     );
   }
@@ -101,7 +101,7 @@ export default function Home() {
 
       <PatientNotices />
 
-      <LastCheckCard session={data.session} statuses={data.statuses} waiting={data.waiting} syncedAt={data.syncedAt} />
+      <LastCheckCard session={data.session} statuses={data.statuses} waiting={data.waiting} syncedAt={data.syncedAt} online={data.online} />
 
       <div className="stack">
         <Button block disabled={!verdict.allowed} aria-describedby={reasonCode ? reasonId : undefined} onClick={checkNow}>
