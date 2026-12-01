@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { ROLES } from '../../lib/permissions.js';
+import { gearRoleForPath } from '../../lib/permissions.js';
 import { useViewer } from '../../store/hooks.js';
 import GearPanel from './GearPanel.jsx';
 
@@ -16,10 +16,10 @@ export default function PresenterGear() {
   const buttonRef = useRef(null);
   const wasOpen = useRef(false);
   const { pathname } = useLocation();
-  const routeRole = ROLES.find((role) => pathname === `/${role}` || pathname.startsWith(`/${role}/`)) ?? null;
   const viewer = useViewer();
-  // The splash and the sign-in screen are signed out whatever was saved: the panel is chosen by screen and role.
-  const role = routeRole ? (viewer?.role ?? null) : null;
+  // The notification center and the alert screen are shared by all three roles; the splash and the gates are signed out
+  // whatever was saved: the panel is chosen by screen and role.
+  const role = gearRoleForPath(pathname, viewer?.role);
   const close = useCallback(() => setOpen(false), []);
 
   // Focus returns to the gear when the panel closes (some browsers do not focus a button on click).

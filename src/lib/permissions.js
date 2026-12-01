@@ -168,6 +168,16 @@ const GEAR_BY_ROLE = {
 };
 
 /** What the gear panel offers a role (null when signed out): sections, scenario ids by group, devices, patient chooser. */
+/**
+ * Which role's gear panel a screen gets. The three role areas and the screens all roles share (notification center, alert
+ * screen) get the panel of whoever is signed in; the splash, sign-in, sign-up, consent and other gate screens get the signed-out one.
+ */
+export function gearRoleForPath(pathname, viewerRole) {
+  const inRoleArea = ROLES.some((role) => pathname === `/${role}` || pathname.startsWith(`/${role}/`));
+  const shared = pathname === '/notifications' || pathname.startsWith('/alerts/');
+  return inRoleArea || shared ? (viewerRole ?? null) : null;
+}
+
 export function gearConfigFor(role) {
   return GEAR_BY_ROLE[role] ?? GEAR_BY_ROLE.none;
 }
