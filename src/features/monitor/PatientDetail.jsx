@@ -94,7 +94,7 @@ export default function PatientDetail() {
   const [tone, key] = statusBadge(cardStatus({ openAlerts: open, summary: latest?.summary ?? null, thresholds }));
 
   return (
-    <section className="page">
+    <section className="page page--cols">
       <header className="chat__header">
         <Link className="icon-btn icon-btn--fixed" to="/barangay/monitor" aria-label={t('detail.back')}>
           <ArrowLeft size={24} aria-hidden="true" />

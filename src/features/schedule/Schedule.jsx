@@ -107,55 +107,57 @@ export default function Schedule() {
     <section className="page">
       <h1 className="page__title">{t('title')}</h1>
 
-      <Card className="stack calendar-card">
-        <Calendar month={month} onMonthChange={setMonth} today={today} selected={selected} onSelect={pick} markers={markers} labels={labels} lang={lang} />
-        <ul className="legend" aria-label={t('calendar.legend')}>
-          {KINDS.map((kind) => {
-            const Icon = KIND_ICONS[kind];
-            return (
-              <li key={kind} className="legend__item">
-                <Icon size={16} aria-hidden="true" />
-                <span>{t(`kind.${kind}`)}</span>
-              </li>
-            );
-          })}
-        </ul>
-        {selected && onDate.length === 0 ? (
-          <p className="card__note" role="status">
-            {t('calendar.nothing', { date: formatDateLong(selected, lang) })}
-          </p>
-        ) : null}
-      </Card>
-
-      <Card className="stack">
-        <h2 className="card__title">{t('upcoming.title')}</h2>
-        {upcoming.length === 0 ? (
-          <EmptyState illustration="calendar" title={t('upcoming.emptyTitle')}>
-            {t('upcoming.emptyBody')}
-          </EmptyState>
-        ) : (
-          <ul className="upcoming">
-            {upcoming.map((item) => {
-              const Icon = KIND_ICONS[item.kind];
+      <div className="split split--calendar">
+        <Card className="stack calendar-card">
+          <Calendar month={month} onMonthChange={setMonth} today={today} selected={selected} onSelect={pick} markers={markers} labels={labels} lang={lang} />
+          <ul className="legend" aria-label={t('calendar.legend')}>
+            {KINDS.map((kind) => {
+              const Icon = KIND_ICONS[kind];
               return (
-                <li key={item.key}>
-                  <button type="button" className="upcoming__row" onClick={() => pick(item.date)}>
-                    <Icon size={24} aria-hidden="true" />
-                    <span className="upcoming__body">
-                      <span className="upcoming__title">{item.source === 'event' ? item.row.title : t(`kind.${item.kind}`)}</span>
-                      <span className="upcoming__when">
-                        {formatDateLong(item.date, lang)}, {formatTime(item.startsAt, lang)}
-                      </span>
-                      {isPending(item) ? <Badge status="info">{t('reschedule.requested')}</Badge> : null}
-                    </span>
-                    <span className="upcoming__days">{formatDaysAway(item.days, lang)}</span>
-                  </button>
+                <li key={kind} className="legend__item">
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{t(`kind.${kind}`)}</span>
                 </li>
               );
             })}
           </ul>
-        )}
-      </Card>
+          {selected && onDate.length === 0 ? (
+            <p className="card__note" role="status">
+              {t('calendar.nothing', { date: formatDateLong(selected, lang) })}
+            </p>
+          ) : null}
+        </Card>
+
+        <Card className="stack">
+          <h2 className="card__title">{t('upcoming.title')}</h2>
+          {upcoming.length === 0 ? (
+            <EmptyState illustration="calendar" title={t('upcoming.emptyTitle')}>
+              {t('upcoming.emptyBody')}
+            </EmptyState>
+          ) : (
+            <ul className="upcoming">
+              {upcoming.map((item) => {
+                const Icon = KIND_ICONS[item.kind];
+                return (
+                  <li key={item.key}>
+                    <button type="button" className="upcoming__row" onClick={() => pick(item.date)}>
+                      <Icon size={24} aria-hidden="true" />
+                      <span className="upcoming__body">
+                        <span className="upcoming__title">{item.source === 'event' ? item.row.title : t(`kind.${item.kind}`)}</span>
+                        <span className="upcoming__when">
+                          {formatDateLong(item.date, lang)}, {formatTime(item.startsAt, lang)}
+                        </span>
+                        {isPending(item) ? <Badge status="info">{t('reschedule.requested')}</Badge> : null}
+                      </span>
+                      <span className="upcoming__days">{formatDaysAway(item.days, lang)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Card>
+      </div>
 
       <p className="card__meta">{t('synced', { time: state.meta.last_synced_at ? formatRelative(state.meta.last_synced_at, now, lang) : t('syncedNever') })}</p>
 

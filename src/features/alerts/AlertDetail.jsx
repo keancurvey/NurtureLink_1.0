@@ -34,7 +34,7 @@ export default function AlertDetail() {
 
   if (!alert) {
     return (
-      <section className="page">
+      <section className="page page--read">
         <Card>
           <EmptyState illustration="shield" title={t('detail.notFoundTitle')} action={<Button onClick={() => navigate(landingPath(viewer.role), { replace: true })}>{t('detail.openAlerts')}</Button>}>
             {t('detail.notFoundBody')}
@@ -54,7 +54,7 @@ export default function AlertDetail() {
   const canRespond = !isPatient && alert.status !== 'resolved';
 
   return (
-    <section className="page">
+    <section className="page page--read">
       <Button variant="ghost" className="alert-back" onClick={() => navigate(-1)}>
         <ArrowLeft size={20} aria-hidden="true" />
         {t('detail.back')}

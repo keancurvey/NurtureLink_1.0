@@ -56,7 +56,7 @@ export default function AccountForm() {
   const text = (name) => ({ value: form.values[name], error: error(name), onChange: (event) => setValue(name, event.target.value) });
   const done = useCallback(() => navigate('/super/profile/accounts', { replace: true }), [navigate]);
   return (
-    <section className="page">
+    <section className="page page--read">
       <header className="chat__header">
         <Link className="icon-btn icon-btn--fixed" to="/super/profile/accounts" aria-label={t('accountForm.back')}>
           <ArrowLeft size={24} aria-hidden="true" />

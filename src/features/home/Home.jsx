@@ -101,22 +101,28 @@ export default function Home() {
 
       <PatientNotices />
 
-      <LastCheckCard session={data.session} statuses={data.statuses} waiting={data.waiting} syncedAt={data.syncedAt} online={data.online} />
+      <div className="split">
+        <div className="split__col">
+          <LastCheckCard session={data.session} statuses={data.statuses} waiting={data.waiting} syncedAt={data.syncedAt} online={data.online} />
 
-      <div className="stack">
-        <Button block disabled={!verdict.allowed} aria-describedby={reasonCode ? reasonId : undefined} onClick={checkNow}>
-          {t('checkNow.button')}
-        </Button>
-        {reasonCode ? (
-          <p id={reasonId} className="card__note">
-            {reasonText(t, reasonCode, reasonDevice)}
-          </p>
-        ) : (
-          <p className="card__meta">{t('checkNow.hint')}</p>
-        )}
+          <div className="stack">
+            <Button block disabled={!verdict.allowed} aria-describedby={reasonCode ? reasonId : undefined} onClick={checkNow}>
+              {t('checkNow.button')}
+            </Button>
+            {reasonCode ? (
+              <p id={reasonId} className="card__note">
+                {reasonText(t, reasonCode, reasonDevice)}
+              </p>
+            ) : (
+              <p className="card__meta">{t('checkNow.hint')}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="split__col">
+          <DevicesCard belt={belt} band={band} thresholds={data.thresholds} connecting={connecting} onConnect={connect} onPair={() => navigate(PAIR_PATH)} />
+        </div>
       </div>
-
-      <DevicesCard belt={belt} band={band} thresholds={data.thresholds} connecting={connecting} onConnect={connect} onPair={() => navigate(PAIR_PATH)} />
     </section>
   );
 }

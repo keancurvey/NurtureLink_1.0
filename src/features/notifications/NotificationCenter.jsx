@@ -41,7 +41,7 @@ export default function NotificationCenter() {
   }
 
   return (
-    <section className="page">
+    <section className="page page--read">
       <div className="card__head">
         <h1 className="page__title">{t('center.title')}</h1>
         <Button variant="ghost" disabled={unread === 0} onClick={() => actions.mark_all_read()}>

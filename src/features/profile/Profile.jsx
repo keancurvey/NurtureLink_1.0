@@ -76,7 +76,7 @@ export default function Profile() {
   const close = () => setSheet(null);
 
   return (
-    <section className="page">
+    <section className="page page--cols">
       <h1 className="page__title">{t('title')}</h1>
 
       <Card className="profile__head">

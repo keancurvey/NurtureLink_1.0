@@ -121,7 +121,7 @@ export default function Monitor() {
         </Card>
       ) : (
         <>
-          <Card className="stack">
+          <Card className="stack monitor-filters">
             <Field label={t('filter.search')} type="search" value={query} onChange={(event) => setQuery(event.target.value)} autoComplete="off" />
             <Select
               label={t('filter.trimester')}

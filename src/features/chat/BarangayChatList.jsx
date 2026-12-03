@@ -30,7 +30,7 @@ export default function BarangayChatList() {
   }
 
   return (
-    <section className="page">
+    <section className="page page--read">
       <h1 className="page__title">{t('chat.title')}</h1>
       {rows.length === 0 ? (
         <Card>

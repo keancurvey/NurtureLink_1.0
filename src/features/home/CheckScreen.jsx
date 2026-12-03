@@ -40,7 +40,7 @@ export default function CheckScreen() {
   }
 
   return (
-    <section className="page">
+    <section className="page page--read">
       <h1 className="page__title">{t('check.title')}</h1>
       {running ? (
         <Card className="stack">

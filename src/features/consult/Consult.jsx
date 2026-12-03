@@ -100,7 +100,7 @@ export default function Consult() {
   const providerFor = (id) => providerOf(state, viewer, id);
 
   return (
-    <section className="page">
+    <section className="page page--cols">
       <h1 className="page__title">{t('title')}</h1>
 
       <Card className="stack emergency-note">

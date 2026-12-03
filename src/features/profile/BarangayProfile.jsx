@@ -35,7 +35,7 @@ export default function BarangayProfile() {
   const pushOn = pushStateOf(state, viewer.id) === 'allowed';
 
   return (
-    <section className="page">
+    <section className="page page--cols">
       <h1 className="page__title">{t('profile.title')}</h1>
 
       <Card className="profile__head">

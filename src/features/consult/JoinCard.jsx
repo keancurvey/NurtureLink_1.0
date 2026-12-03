@@ -38,7 +38,7 @@ export default function JoinCard({ appointment, provider, now, lang }) {
   const { t } = useTranslation('consult');
   const join = joinState(appointment, now);
   return (
-    <Card className="stack">
+    <Card className="stack join-card">
       <div className="card__head">
         <h2 className="card__title">{t('join.title')}</h2>
         <Badge status={join.state === 'open' ? 'normal' : 'neutral'}>{t(join.state === 'open' ? 'join.badgeOpen' : 'join.badgeEarly')}</Badge>

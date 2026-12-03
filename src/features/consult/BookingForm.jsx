@@ -59,7 +59,7 @@ export default function BookingForm() {
 
   const error = (name) => (form.errors[name] ? t(`error.${form.errors[name]}`) : undefined);
   return (
-    <section className="page">
+    <section className="page page--read">
       <header className="chat__header">
         <Link className="icon-btn" to="/patient/consult" aria-label={t('book.cancel')}>
           <ArrowLeft size={24} aria-hidden="true" />

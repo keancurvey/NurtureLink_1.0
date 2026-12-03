@@ -8,7 +8,7 @@ import Button from '../../components/ui/Button.jsx';
 import Card from '../../components/ui/Card.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import Select from '../../components/ui/Select.jsx';
-import { useMediaQuery } from '../../components/layout/useMediaQuery.js';
+import { useLayout } from '../../components/layout/useLayout.js';
 import { manilaDate } from '../../lib/dates.js';
 import { countdown } from '../../lib/pregnancy.js';
 import { formatDateShort, formatDateTime, formatDaysAway } from '../../lib/format.js';
@@ -31,7 +31,7 @@ function Flags({ row }) {
   );
 }
 
-/** One patient as a card, for phones (SUP-T-04): the due date first. */
+/** One patient as a card, for phones and tablets (SUP-T-04): the due date first. */
 function TrackerCard({ row, lang, now }) {
   const { t } = useTranslation('tracker');
   const days = row.edd ? countdown(row.edd, manilaDate(now)).days : null;
@@ -111,7 +111,7 @@ function TrackerTable({ rows, lang }) {
 
 /**
  * The super account's Pregnancy Tracker (SUP-T-01 to SUP-T-04): every patient of every barangay without vitals, filtered by barangay and
- * sorted by due date, name or gestational age, as a table on a desktop and as cards on a phone, with the export to Excel. The filter and the
+ * sorted by due date, name or gestational age, as a table from 1024 px and as cards below it (one column on a phone, two on a tablet), with the export to Excel. The filter and the
  * sort live in the address, so Back from a patient's profile returns to the same list.
  */
 export default function Tracker() {
@@ -120,7 +120,7 @@ export default function Tracker() {
   const state = useStoreState();
   const viewer = useViewer();
   const now = useNow(60000);
-  const wide = useMediaQuery('(min-width: 1024px)');
+  const layout = useLayout();
   const lang = i18n.language === 'fil' ? 'fil' : 'en';
   const [exporting, setExporting] = useState(false);
   const barangays = state.db.barangays;
@@ -170,7 +170,7 @@ export default function Tracker() {
             {t(barangayId ? 'empty.barangay' : 'empty.all')}
           </EmptyState>
         </Card>
-      ) : wide ? (
+      ) : layout === 'laptop' ? (
         <Card flush>
           <TrackerTable rows={rows} lang={lang} />
         </Card>

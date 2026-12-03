@@ -157,7 +157,7 @@ export default function PairingWizard() {
 
   if (stage === 'done') {
     return (
-      <section className="page">
+      <section className="page page--read">
         <h1 className="page__title">{t('pairing.title')}</h1>
         <Card className="stack">
           <EmptyState illustration="heart" title={t('pairing.done.title')}>
@@ -172,7 +172,7 @@ export default function PairingWizard() {
   }
 
   return (
-    <section className="page">
+    <section className="page page--read">
       <h1 className="page__title">{t('pairing.title')}</h1>
       <p>{t('pairing.intro')}</p>
       {notice ? <Banner status="normal">{t('pairing.justPaired', { device: t(`name.${notice}`) })}</Banner> : null}

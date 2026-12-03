@@ -65,7 +65,7 @@ export default function VisitNoteForm() {
   const error = (name) => (form.errors[name] ? t(`note.error.${form.errors[name]}`, { max: MONITOR.noteMax }) : undefined);
   const text = (name) => ({ value: form.values[name], error: error(name), onChange: (event) => setValue(name, event.target.value) });
   return (
-    <section className="page">
+    <section className="page page--read">
       <header className="chat__header">
         <Link className="icon-btn icon-btn--fixed" to={back} aria-label={t('note.cancel')}>
           <ArrowLeft size={24} aria-hidden="true" />

@@ -60,7 +60,7 @@ export default function OfficeEventForm() {
   const error = (name) => (form.errors[name] ? t(`event.error.${form.errors[name]}`, { max: MONITOR.eventTitleMax }) : undefined);
   const text = (name) => ({ value: form.values[name], error: error(name), onChange: (event) => setValue(name, event.target.value) });
   return (
-    <section className="page">
+    <section className="page page--read">
       <header className="chat__header">
         <Link className="icon-btn icon-btn--fixed" to="/super/schedule" aria-label={t('event.cancel')}>
           <ArrowLeft size={24} aria-hidden="true" />
