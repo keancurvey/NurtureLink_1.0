@@ -1,7 +1,7 @@
 /* Alerts, notifications and escalation (Prompt 5): push banners, the notification center, the alert screen, the emergency
    banner and the SOS shortcut. Tokens only. */
 
-/* ---------- Push banners (ALR-03): slide from the top, inside the app column, above the page, below the sheets ---------- */
+/* ---------- Push banners (ALR-03): slide from the top, centred at a readable width, above the page, below the sheets ---------- */
 .push-layer {
   position: fixed;
   z-index: 95; /* above the page and the gear (90), below the sheets (100) and the toasts (110) */
@@ -10,12 +10,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  width: min(calc(100% - var(--space-4) * 2), var(--column-width));
+  width: min(calc(100% - var(--space-4) * 2), var(--read-max));
   transform: translateX(-50%);
   pointer-events: none;
 }
 @media (min-width: 1024px) {
-  html[data-shell='super'] .push-layer {
+  /* Centred on the page beside the side navigation. */
+  html[data-shell] .push-layer {
     left: calc(50% + var(--sidenav-width) / 2);
   }
 }
@@ -224,6 +225,9 @@
   position: sticky;
   top: var(--topbar-min);
   z-index: 15;
+  width: 100%;
+  max-width: var(--read-max); /* centred at a readable width */
+  margin-inline: auto;
   display: flex;
   align-items: center;
   gap: var(--space-3);

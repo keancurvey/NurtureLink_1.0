@@ -27,6 +27,9 @@
   background: var(--surface);
   box-shadow: var(--shadow-soft), var(--shadow-inset);
 }
+.tracker-card:hover {
+  box-shadow: var(--shadow-lift), var(--shadow-inset);
+}
 .tracker-card__main {
   display: flex;
   gap: var(--space-3);
@@ -95,6 +98,10 @@
 .table .tracker__flags {
   flex-wrap: nowrap;
 }
+/* A flag badge never wraps onto several lines; the table scrolls inside its own box instead (SUP-T-04). */
+.table .badge {
+  white-space: nowrap;
+}
 .table__patient {
   display: inline-flex;
   align-items: center;
@@ -109,7 +116,7 @@
   text-decoration: underline;
 }
 
-/* Cards of the super account's lists sit in two columns from 1024 px. */
+/* Cards of the super account's lists sit in two columns from 640 px. */
 .office-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -118,10 +125,12 @@
   padding: 0;
   list-style: none;
 }
-@media (min-width: 1024px) {
-  .office-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+@media (min-width: 640px) {
+  @container main (min-width: 35rem) {
+    .office-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
   }
 }
 
@@ -175,9 +184,11 @@
 .log-list__row:last-child {
   border-bottom: 0;
 }
-@media (min-width: 1024px) {
-  .tracker__filters {
-    grid-template-columns: repeat(2, minmax(0, 20rem));
+@media (min-width: 640px) {
+  @container main (min-width: 35rem) {
+    .tracker__filters {
+      grid-template-columns: repeat(2, minmax(0, 20rem));
+    }
   }
 }
 

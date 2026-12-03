@@ -24,7 +24,7 @@
   gap: var(--space-3);
   grid-template-columns: 1fr;
 }
-@media (min-width: 40rem) {
+@media (min-width: 640px) {
   .call__tiles {
     grid-template-columns: 1fr 1fr;
   }
@@ -171,9 +171,9 @@ html[data-chat] .call-page {
   flex-direction: column;
   gap: var(--space-2);
   margin-top: auto;
-  margin-left: calc(max(var(--space-4), env(safe-area-inset-left)) * -1);
-  margin-right: calc(max(var(--space-4), env(safe-area-inset-right)) * -1);
-  padding: var(--space-3) max(var(--space-3), env(safe-area-inset-right)) var(--space-3) max(var(--space-3), env(safe-area-inset-left));
+  margin-left: calc(max(var(--page-pad), env(safe-area-inset-left)) * -1);
+  margin-right: calc(max(var(--page-pad), env(safe-area-inset-right)) * -1);
+  padding: var(--space-3) var(--bar-pad-right) var(--space-3) var(--bar-pad-left);
   background: var(--surface);
   border-top: 1px solid var(--ink-300);
 }

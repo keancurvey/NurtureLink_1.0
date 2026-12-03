@@ -75,7 +75,12 @@
 
   /* Layout */
   --tap: 3rem;
-  --column-width: 30rem;
+  --column-width: 30rem; /* sheets and toasts; the page itself uses the full width from 640 px */
+  --read-max: 40rem; /* readable width of single-column content: forms, chat threads, the consent text, banners */
+  --page-pad: var(--space-4); /* side padding of the page; widens from 640 px and 1024 px (below) */
+  /* Inner padding of the bars anchored to the bottom (message box, call controls): edge to edge, with the content kept at a readable width. */
+  --bar-pad-left: max(var(--space-3), env(safe-area-inset-left), calc((100% - var(--read-max)) / 2 + var(--page-pad)));
+  --bar-pad-right: max(var(--space-3), env(safe-area-inset-right), calc((100% - var(--read-max)) / 2 + var(--page-pad)));
   --sidenav-width: 17rem;
   --topbar-min: 3.5rem;
   --tabbar-min: 4.25rem;
@@ -97,4 +102,14 @@
   --press-lift: 0.125rem;
   --sos-hold: 2s; /* the band's SOS hold time (spec 8.1), shown as the fill of the in-app button */
   --push-slide: 0.25s;
+}
+@media (min-width: 640px) {
+  :root {
+    --page-pad: var(--space-5);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-pad: var(--space-6);
+  }
 }

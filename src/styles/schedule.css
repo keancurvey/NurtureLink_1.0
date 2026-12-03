@@ -34,6 +34,24 @@
 .calendar-card .calendar__head {
   padding-inline: var(--space-2);
 }
+/* Once the calendar has a column of its own (at least 21 rem) the card no longer reaches past it. */
+@media (min-width: 640px) {
+  @container main (min-width: 35.5rem) {
+    .calendar-card {
+      margin-inline: 0;
+    }
+    .calendar-card .legend {
+      padding-inline: var(--space-4);
+    }
+    .calendar-card > .card__note {
+      padding-inline: var(--space-4);
+    }
+    /* The list beside the calendar gets what is left of a 640 px screen, so it uses a smaller card padding. */
+    .split--calendar > .card:not(.calendar-card) {
+      padding: var(--space-4);
+    }
+  }
+}
 .calendar__day {
   display: flex;
   flex-direction: column;
@@ -171,6 +189,7 @@
 }
 .upcoming__row {
   display: flex;
+  flex-wrap: wrap; /* a narrow column puts the number of days under the text */
   align-items: center;
   gap: var(--space-3);
   width: 100%;
@@ -184,13 +203,17 @@
   text-align: left;
   cursor: pointer;
 }
+.upcoming__row:hover {
+  background: var(--primary-100);
+}
 .upcoming__row:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
 .upcoming__body {
   display: flex;
-  flex: 1;
+  flex: 1 1 8rem;
+  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-1);

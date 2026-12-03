@@ -1,5 +1,5 @@
-/* App shell: patient and barangay are a phone-width column with bottom tabs (centred on wide screens);
-   the super account has bottom tabs under 1024 px and a side navigation from 1024 px. */
+/* App shell, one rule for all three roles (Prompt 13): bottom tabs under 1024 px and a side navigation from 1024 px.
+   The page uses the full width from 640 px, capped at --content-max by .page. Only the breakpoints 640 and 1024 px. */
 
 .shell {
   min-height: 100dvh;
@@ -13,16 +13,11 @@
   min-height: 100dvh;
   background: var(--bg);
 }
-.shell--phone .shell__column {
-  width: 100%;
-  max-width: var(--column-width);
-  margin-inline: auto;
-  box-shadow: var(--shadow-soft);
-}
 .shell__main {
+  container: main / inline-size;
   flex: 1;
-  padding: var(--space-5) max(var(--space-4), env(safe-area-inset-right))
-    calc(var(--gear-size) + var(--gear-gap)) max(var(--space-4), env(safe-area-inset-left));
+  padding: var(--space-5) max(var(--page-pad), env(safe-area-inset-right))
+    calc(var(--gear-size) + var(--gear-gap)) max(var(--page-pad), env(safe-area-inset-left));
 }
 
 /* ---------- Top bar (flat) ---------- */
@@ -168,21 +163,22 @@
   background: var(--primary-100);
 }
 
-/* ---------- Side navigation (super account, 1024 px and wider) ---------- */
+/* ---------- Side navigation (every role, 1024 px and wider) ---------- */
 .sidenav {
   display: none;
 }
 @media (min-width: 1024px) {
-  .shell--super .tabbar {
+  .tabbar {
     display: none;
   }
-  .shell--super .topbar__brand {
+  .topbar__brand {
     display: none;
   }
-  .shell--super .topbar__row {
+  .topbar__row {
     grid-template-areas: 'time lang bell';
+    padding-inline: max(var(--page-pad), env(safe-area-inset-left)) max(var(--page-pad), env(safe-area-inset-right));
   }
-  .shell--super .topbar__time {
+  .topbar__time {
     padding-bottom: 0;
   }
   .sidenav {
@@ -198,9 +194,6 @@
       calc(var(--gear-size) + var(--gear-gap) + env(safe-area-inset-bottom));
     background: var(--primary-700);
     color: var(--on-primary);
-  }
-  .shell--super .shell__column {
-    box-shadow: none;
   }
 }
 .sidenav__brand {
@@ -257,6 +250,59 @@
 .page__title {
   color: var(--ink-900);
 }
+/* Single-column reading content (forms, the alert screen, the notification center, the wizard): a readable width. */
+.page--read {
+  max-width: var(--read-max);
+}
+/* Side-by-side blocks from 640 px (Home: readings and devices; Schedule and the calendars: calendar and list). */
+.split__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+/* Columns need room, and room is measured in rem on the page area (container "main"), so a larger text size stacks the
+   columns again instead of pushing the page sideways. The media queries stay the two breakpoints, 640 and 1024 px. */
+@media (min-width: 640px) {
+  @container main (min-width: 35rem) {
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    /* Pages of cards: two columns of cards; the title, headers, banners and notices span both. */
+    .page--cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    .page--cols > :not(.card) {
+      grid-column: 1 / -1;
+    }
+    .page--cols > .span-all {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Seven dates of 48 px need 21 rem, so the calendar column never gets narrower than that. */
+  @container main (min-width: 35.5rem) {
+    .split--calendar {
+      grid-template-columns: minmax(21rem, 1fr) minmax(0, 1fr);
+    }
+  }
+  /* A block button directly on a page keeps its natural width instead of crossing a whole tablet or laptop. */
+  .page > .btn--block,
+  .page--cols > .btn--block {
+    width: auto;
+    align-self: flex-start;
+    justify-self: start;
+  }
+}
+
 
 /* ---------- Splash (AUTH-01) ---------- */
 .splash {
@@ -373,7 +419,7 @@
   color: var(--ink-600);
 }
 .auth__card--doc {
-  max-width: 40rem;
+  max-width: var(--read-max);
 }
 .consent {
   display: flex;

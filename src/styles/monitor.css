@@ -35,6 +35,13 @@
   background: var(--surface);
   box-shadow: var(--shadow-soft), var(--shadow-inset);
 }
+@media (min-width: 640px) {
+  @container main (min-width: 35rem) {
+    .counts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
 .counts__value {
   font-family: var(--font-ui);
   font-size: var(--text-vital);
@@ -65,9 +72,41 @@
   background: var(--surface);
   box-shadow: var(--shadow-soft), var(--shadow-inset);
 }
+/* The filters sit two by two from 640 px: the search and the trimester, then the two switches. */
+@media (min-width: 640px) {
+  @container main (min-width: 35rem) {
+    .monitor-filters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: var(--space-4) var(--space-5);
+    }
+  }
+}
+/* Two columns of patient cards from 640 px, three from 1024 px. */
+@media (min-width: 640px) {
+  @container main (min-width: 35rem) {
+    .patient-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--space-4);
+    }
+  }
+}
+@media (min-width: 1024px) {
+  @container main (min-width: 40rem) {
+    .patient-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
 .patient-card--emergency {
   background: var(--alert-tint);
   box-shadow: inset 0 0 0 2px var(--alert-600), var(--shadow-soft);
+}
+.patient-card:hover {
+  box-shadow: var(--shadow-lift), var(--shadow-inset);
 }
 .patient-card__main {
   display: flex;

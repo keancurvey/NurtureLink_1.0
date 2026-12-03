@@ -1,27 +1,17 @@
 /* ---------- Presenter gear (CLAUDE.md Section 5, point 3) ----------
    A quiet button at the bottom of every screen. The shell publishes --gear-offset (the height of what is anchored to
-   the bottom) and sets data-shell on the root element: "phone" (patient and barangay, and the super account under
-   1024 px) or "super" (side navigation from 1024 px). Nothing here uses a literal size: tokens only. */
+   the bottom) and sets data-shell on the root element ("phone", "tablet" or "laptop"; absent on signed-out screens).
+   Under 1024 px the gear floats above the tab bar at the right edge; from 1024 px, on every role, it sits at the foot
+   of the side navigation. Nothing here uses a literal size: tokens only. */
 :root {
-  /* Left edge of the gear: the right edge of the phone-width column, or of the screen where that is narrower. */
-  --gear-left: min(
-    calc(100% - var(--gear-size) - max(var(--gear-gap), env(safe-area-inset-right))),
-    calc(50% + var(--column-width) / 2 - var(--gear-size) - var(--gear-gap))
-  );
+  /* Left edge of the gear: the right edge of the screen, above the tab bar (under 1024 px, every role and every width). */
+  --gear-left: calc(100% - var(--gear-size) - max(var(--gear-gap), env(safe-area-inset-right)));
   --gear-bottom: calc(max(var(--gear-offset), env(safe-area-inset-bottom)) + var(--gear-gap));
   --popover-width: min(24rem, calc(100% - var(--space-4) * 2));
 }
-/* Signed-out screens have no column: the bottom right corner of the screen. */
-html:not([data-shell]) {
-  --gear-left: calc(100% - var(--gear-size) - max(var(--gear-gap), env(safe-area-inset-right)));
-}
-/* The super account under 1024 px has bottom tabs and no centred column. */
-html[data-shell='super'] {
-  --gear-left: calc(100% - var(--gear-size) - max(var(--gear-gap), env(safe-area-inset-right)));
-}
 @media (min-width: 1024px) {
-  /* The foot of the side navigation. */
-  html[data-shell='super'] {
+  /* The foot of the side navigation, on every role. Signed-out screens (no data-shell) keep the bottom right corner. */
+  html[data-shell] {
     --gear-left: var(--space-4);
     --gear-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
   }
@@ -59,14 +49,14 @@ html[data-shell='super'] {
   border-color: var(--ink-300);
 }
 @media (min-width: 1024px) {
-  html[data-shell='super'] .gear {
+  html[data-shell] .gear {
     color: var(--on-dark-muted);
     background: color-mix(in srgb, var(--on-primary) 10%, transparent);
   }
-  html[data-shell='super'] .gear:hover,
-  html[data-shell='super'] .gear:active,
-  html[data-shell='super'] .gear:focus-visible,
-  html[data-shell='super'] .gear[aria-expanded='true'] {
+  html[data-shell] .gear:hover,
+  html[data-shell] .gear:active,
+  html[data-shell] .gear:focus-visible,
+  html[data-shell] .gear[aria-expanded='true'] {
     color: var(--primary-700);
     background: var(--on-primary);
     border-color: transparent;
@@ -84,14 +74,19 @@ html[data-shell='super'] {
     bottom: calc(var(--gear-bottom) + var(--gear-size) + var(--gear-gap));
     width: var(--popover-width);
     max-width: none;
-    max-height: min(70dvh, 40rem);
+    /* Never taller than the room between the gear and the top of the screen (a phone in landscape); it scrolls inside. */
+    max-height: min(
+      70dvh,
+      40rem,
+      calc(100dvh - var(--gear-bottom) - var(--gear-size) - var(--gear-gap) - env(safe-area-inset-top) - var(--space-2))
+    );
     padding-bottom: var(--space-5);
     border: 1px solid var(--ink-300);
     border-radius: var(--radius-xl);
   }
 }
 @media (min-width: 1024px) {
-  html[data-shell='super'] .sheet--popover {
+  html[data-shell] .sheet--popover {
     left: var(--gear-left);
   }
 }
