@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import LogoTile from '../ui/LogoTile.jsx';
 
-/** Super account, 1024 px and wider. Hidden by CSS below that width, where the bottom tabs show instead. */
+/** Every role, 1024 px and wider. Hidden by CSS below that width, where the bottom tabs show instead. */
 export default function SideNav({ role, items }) {
   const { t } = useTranslation();
   return (
